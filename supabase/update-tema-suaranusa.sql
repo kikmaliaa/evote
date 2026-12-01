@@ -42,11 +42,8 @@ set type        = excluded.type,
     is_active   = true;
 
 -- Foto kandidat busana adat (nama kandidat tidak diubah).
--- Foto: public/kandidat/<slug>.jpg; Daniel memakai ilustrasi SVG sampai fotonya tersedia.
+-- Foto: public/kandidat/<slug>.jpg (ilustrasi SVG cadangan: public/kandidat/<slug>.svg).
 update public.candidates c
-set photo_url = case c.slug
-    when 'daniel-situmorang' then '/kandidat/daniel-situmorang.svg'
-    else '/kandidat/' || c.slug || '.jpg'
-  end
+set photo_url = '/kandidat/' || c.slug || '.jpg'
 where c.event_id = 'e0000000-0000-4000-8000-000000000001'
   and c.slug in ('alya-putri', 'raka-pratama', 'nadia-safitri', 'bima-saputra', 'sekar-ayu', 'daniel-situmorang');

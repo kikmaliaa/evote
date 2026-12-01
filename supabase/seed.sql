@@ -74,7 +74,7 @@ insert into public.candidates (event_id, slug, number, name, origin, category, p
   ('e0000000-0000-4000-8000-000000000001', 'sekar-ayu',      5, 'Sekar Ayu',      'Yogyakarta, DIY',            'Tari',
    '/kandidat/sekar-ayu.jpg', 'Penari klasik Jawa yang aktif mengajar tari untuk anak-anak di kampungnya.'),
   ('e0000000-0000-4000-8000-000000000001', 'daniel-situmorang', 6, 'Daniel Situmorang', 'Medan, Sumatera Utara', 'Vokal',
-   '/kandidat/daniel-situmorang.svg', 'Penyanyi bariton dengan karakter suara khas Batak dan pengalaman paduan suara internasional.')
+   '/kandidat/daniel-situmorang.jpg', 'Penyanyi bariton dengan karakter suara khas Batak dan pengalaman paduan suara internasional.')
 on conflict (event_id, slug) do nothing;
 
 -- ---------------------------------------------------------------------------
