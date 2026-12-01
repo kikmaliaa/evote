@@ -110,6 +110,7 @@ export default async function CandidateDetailPage({ params }: Props) {
               isLoggedIn={!!user}
               balance={balance}
               candidatePath={`/kandidat/${candidate.slug}`}
+              candidate={{ id: candidate.id, name: candidate.name, number: candidate.number }}
             />
             <ShareButton
               title={`Dukung ${candidate.name}`}
