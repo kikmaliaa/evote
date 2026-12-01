@@ -9,7 +9,9 @@ export async function POST(request: NextRequest) {
   try {
     notification = await getPaymentProvider().verifyNotification(raw, request.headers);
   } catch (e) {
-    return NextResponse.json({ ok: false, error: (e as Error).message }, { status: 401 });
+    // Detail hanya di log server; jangan bocorkan konfigurasi ke pemanggil.
+    console.error("[webhook] notifikasi ditolak:", e);
+    return NextResponse.json({ ok: false, error: "Notifikasi ditolak" }, { status: 401 });
   }
 
   try {
@@ -17,6 +19,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true, ...outcome });
   } catch (e) {
     // 500 -> gateway akan retry; aman karena pemrosesan idempotent.
-    return NextResponse.json({ ok: false, error: (e as Error).message }, { status: 500 });
+    console.error("[webhook] gagal memproses:", e);
+    return NextResponse.json({ ok: false, error: "Gagal memproses notifikasi" }, { status: 500 });
   }
 }
