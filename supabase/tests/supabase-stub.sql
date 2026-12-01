@@ -10,5 +10,5 @@ create table auth.identities (id uuid primary key, user_id uuid, provider_id tex
   provider text, last_sign_in_at timestamptz, created_at timestamptz, updated_at timestamptz, unique(provider_id, provider));
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claims', true)::jsonb->>'sub','')::uuid $$;
 create function auth.role() returns text language sql stable as $$ select coalesce(current_setting('request.jwt.claims', true)::jsonb->>'role', current_user::text) $$;
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+-- Tiru project Supabase baru: TIDAK ada privilege default ke anon/authenticated (tabel & fungsi).
+alter default privileges in schema public revoke execute on functions from public;

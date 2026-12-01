@@ -10,4 +10,5 @@ eval $P < supabase-stub.sql
 for f in "$ROOT"/supabase/migrations/*.sql; do eval $P < "$f"; done
 eval $P < "$ROOT/supabase/seed.sql"
 echo "== migration + seed OK =="
-bash rules.test.sh | tee /dev/stderr | grep -q FAIL && { echo "ADA TES GAGAL"; exit 1; } || echo "== semua tes lolos =="
+OUT=$(bash rules.test.sh); echo "$OUT"
+echo "$OUT" | grep -q FAIL && { echo "ADA TES GAGAL"; exit 1; } || echo "== semua tes lolos =="

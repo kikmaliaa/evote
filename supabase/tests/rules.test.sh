@@ -14,14 +14,14 @@ check() { if echo "$2" | grep -q "$3"; then echo "PASS  $1"; else echo "FAIL  $1
 CAND=$(su postgres -c "psql -d evtest -tA -c \"select id from candidates where slug='alya-putri'\"")
 REG=b0000000-0000-4000-8000-000000000001; P10=b0000000-0000-4000-8000-000000000012
 
-check "user tidak bisa tambah saldo sendiri (update)" "$(as authenticated $U "update vote_wallets set balance=9999 returning balance;")" "UPDATE 0"
-check "user tidak bisa insert wallet"                 "$(as authenticated $U "insert into vote_wallets values ('$U','$EV',999);")" "row-level security"
+check "user tidak bisa tambah saldo sendiri (update)" "$(as authenticated $U "update vote_wallets set balance=9999 returning balance;")" "UPDATE 0\|permission denied"
+check "user tidak bisa insert wallet"                 "$(as authenticated $U "insert into vote_wallets values ('$U','$EV',999);")" "row-level security\|permission denied"
 check "user tidak bisa panggil mark_order_paid"       "$(as authenticated $U "select mark_order_paid('c0000000-0000-4000-8000-000000000001');")" "permission denied"
 check "user tidak bisa naikkan role"                  "$(as authenticated $U "update profiles set role='admin' where id='$U';")" "Tidak diizinkan"
-check "anon tidak bisa lihat wallet orang"            "$(as anon '' "select count(*) from vote_wallets;")" "^0 *$"
+check "anon tidak bisa lihat wallet orang"            "$(as anon '' "select count(*) from vote_wallets;")" "^0 *$\|permission denied"
 check "anon bisa lihat kandidat (publik)"             "$(as anon '' "select count(*) from candidates;")" "^6 *$"
 check "admin tidak bisa inject vote_count"            "$(as authenticated $A "update candidates set vote_count=1000000 where id='$CAND' returning vote_count;")" "^0 "
-check "user tidak bisa CRUD produk"                   "$(as authenticated $U "update products set price=1 returning id;")" "UPDATE 0"
+check "user tidak bisa CRUD produk"                   "$(as authenticated $U "update products set price=1 returning id;")" "UPDATE 0\|permission denied"
 
 # Harga dari DB, field 'price' dari client diabaikan
 OUT=$(as authenticated $U "select id||'|'||total||'|'||total_votes from create_order('$EV', '[{\"product_id\":\"$P10\",\"qty\":3,\"price\":1}]'::jsonb);")
