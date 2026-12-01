@@ -25,12 +25,18 @@ export async function simulateMockPayment(orderId: string, outcome: "paid" | "fa
   if (!order) throw new Error("Order tidak ditemukan");
 
   if (order.status === "pending") {
-    const { raw, signature } = buildMockNotification(order.code, outcome);
-    const verified = await mockProvider.verifyNotification(
-      raw,
-      new Headers({ "x-mock-signature": signature }),
-    );
-    await processVerifiedNotification(verified);
+    try {
+      const { raw, signature } = buildMockNotification(order.code, outcome);
+      const verified = await mockProvider.verifyNotification(
+        raw,
+        new Headers({ "x-mock-signature": signature }),
+      );
+      await processVerifiedNotification(verified);
+    } catch (e) {
+      // Detail hanya di log server, jangan tampilkan konfigurasi ke pengunjung.
+      console.error("[mock-payment] gagal memproses:", e);
+      throw new Error("Pembayaran gagal diproses. Coba lagi beberapa saat.");
+    }
   }
 
   revalidatePath("/", "layout");
