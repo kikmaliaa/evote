@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750" role="img" aria-label="Ilustrasi Raka Pratama, busana Jawa Timur dengan udeng">
+  <title>Ilustrasi Raka Pratama, busana Jawa Timur dengan udeng</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A2A55"/><stop offset="1" stop-color="#4A1010"/>
+    </linearGradient>
+    <pattern id="kawung" width="48" height="48" patternUnits="userSpaceOnUse">
+      <g fill="#D4A62A" fill-opacity="0.13">
+        <ellipse cx="15" cy="15" rx="5" ry="10" transform="rotate(-45 15 15)"/>
+        <ellipse cx="33" cy="15" rx="5" ry="10" transform="rotate(45 33 15)"/>
+        <ellipse cx="15" cy="33" rx="5" ry="10" transform="rotate(45 15 33)"/>
+        <ellipse cx="33" cy="33" rx="5" ry="10" transform="rotate(-45 33 33)"/>
+        <circle cx="24" cy="24" r="2.5"/>
+      </g>
+    </pattern>
+    <radialGradient id="halo" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#D4A62A" stop-opacity="0.55"/><stop offset="1" stop-color="#D4A62A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <rect width="600" height="750" fill="url(#kawung)"/>
+  <circle cx="300" cy="300" r="260" fill="url(#halo)"/>
+  <!-- lengkung gunungan emas -->
+  <path d="M300 70 C 420 190 520 330 500 470 L 500 750 L 100 750 L 100 470 C 80 330 180 190 300 70 Z" fill="none" stroke="#D4A62A" stroke-width="4" stroke-opacity="0.85"/>
+  <path d="M300 96 C 405 205 492 335 474 466 L 474 750 M126 750 L 126 466 C 108 335 195 205 300 96" fill="none" stroke="#D4A62A" stroke-width="1.5" stroke-opacity="0.5"/>
+  <path d="M60 750 C 70 560 170 448 300 440 C 430 448 530 560 540 750 Z" fill="#1C1A1F"/>
+  <path d="M228 452 L300 580 L372 452" fill="none" stroke="#D4A62A" stroke-width="14" stroke-linejoin="round"/>
+  <rect x="266" y="364" width="68" height="90" rx="28" fill="#B97A50"/>
+  
+  <circle cx="300" cy="300" r="80" fill="#B97A50"/>
+  <path d="M222 300 Q228 220 300 214 Q372 220 378 300 Q300 268 222 300 Z" fill="#2A1C12"/>
+  <!-- udeng Jawa Timur -->
+  <path d="M214 286 Q216 214 300 204 Q384 214 386 286 Q300 252 214 286 Z" fill="#5A3A22"/>
+  <path d="M220 268 Q300 236 380 268" fill="none" stroke="#D4A62A" stroke-width="5"/>
+  <path d="M224 248 Q300 216 376 248" fill="none" stroke="#D4A62A" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <path d="M300 206 L322 172 L340 210 Z" fill="#5A3A22" stroke="#D4A62A" stroke-width="3"/>
+  <!-- kancing beskap -->
+  <circle cx="300" cy="628" r="8" fill="#D4A62A"/><circle cx="300" cy="664" r="8" fill="#D4A62A"/>
+  <path d="M180 540 L230 520 M420 540 L370 520" stroke="#D4A62A" stroke-width="4" stroke-linecap="round"/>
+  <!-- pita motif daerah -->
+  <g><rect x="0" y="694" width="600" height="56" fill="#2A1C12"/><path d="M-28 750 Q-14 722 0 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M-6 750 Q8 722 22 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M16 750 Q30 722 44 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M38 750 Q52 722 66 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M60 750 Q74 722 88 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M82 750 Q96 722 110 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M104 750 Q118 722 132 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M126 750 Q140 722 154 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M148 750 Q162 722 176 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M170 750 Q184 722 198 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M192 750 Q206 722 220 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M214 750 Q228 722 242 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M236 750 Q250 722 264 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M258 750 Q272 722 286 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M280 750 Q294 722 308 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M302 750 Q316 722 330 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M324 750 Q338 722 352 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M346 750 Q360 722 374 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M368 750 Q382 722 396 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M390 750 Q404 722 418 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M412 750 Q426 722 440 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M434 750 Q448 722 462 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M456 750 Q470 722 484 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M478 750 Q492 722 506 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M500 750 Q514 722 528 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M522 750 Q536 722 550 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M544 750 Q558 722 572 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M566 750 Q580 722 594 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M588 750 Q602 722 616 694 " fill="none" stroke="#B8860B" stroke-width="7"/><path d="M610 750 Q624 722 638 694 " fill="none" stroke="#B8860B" stroke-width="7"/></g>
+  <rect x="0" y="690" width="600" height="4" fill="#D4A62A"/>
+</svg>

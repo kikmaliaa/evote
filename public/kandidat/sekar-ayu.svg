@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750" role="img" aria-label="Ilustrasi Sekar Ayu, busana Jawa Yogyakarta dengan cunduk mentul">
+  <title>Ilustrasi Sekar Ayu, busana Jawa Yogyakarta dengan cunduk mentul</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A2A12"/><stop offset="1" stop-color="#4A1010"/>
+    </linearGradient>
+    <pattern id="kawung" width="48" height="48" patternUnits="userSpaceOnUse">
+      <g fill="#D4A62A" fill-opacity="0.13">
+        <ellipse cx="15" cy="15" rx="5" ry="10" transform="rotate(-45 15 15)"/>
+        <ellipse cx="33" cy="15" rx="5" ry="10" transform="rotate(45 33 15)"/>
+        <ellipse cx="15" cy="33" rx="5" ry="10" transform="rotate(45 15 33)"/>
+        <ellipse cx="33" cy="33" rx="5" ry="10" transform="rotate(-45 33 33)"/>
+        <circle cx="24" cy="24" r="2.5"/>
+      </g>
+    </pattern>
+    <radialGradient id="halo" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#D4A62A" stop-opacity="0.55"/><stop offset="1" stop-color="#D4A62A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <rect width="600" height="750" fill="url(#kawung)"/>
+  <circle cx="300" cy="300" r="260" fill="url(#halo)"/>
+  <!-- lengkung gunungan emas -->
+  <path d="M300 70 C 420 190 520 330 500 470 L 500 750 L 100 750 L 100 470 C 80 330 180 190 300 70 Z" fill="none" stroke="#D4A62A" stroke-width="4" stroke-opacity="0.85"/>
+  <path d="M300 96 C 405 205 492 335 474 466 L 474 750 M126 750 L 126 466 C 108 335 195 205 300 96" fill="none" stroke="#D4A62A" stroke-width="1.5" stroke-opacity="0.5"/>
+  <ellipse cx="300" cy="214" rx="72" ry="44" fill="#120B07"/>
+  <ellipse cx="300" cy="318" rx="94" ry="100" fill="#120B07"/>
+  <path d="M60 750 C 70 560 170 448 300 440 C 430 448 530 560 540 750 Z" fill="#3A0E12"/>
+  <path d="M228 452 L300 580 L372 452" fill="none" stroke="#D4A62A" stroke-width="14" stroke-linejoin="round"/>
+  <rect x="266" y="364" width="68" height="90" rx="28" fill="#D3A07A"/>
+  
+  <circle cx="300" cy="300" r="80" fill="#D3A07A"/>
+  <path d="M222 298 Q300 216 378 298 Q300 260 222 298 Z" fill="#120B07"/>
+  <line x1="262" y1="230" x2="248" y2="178" stroke="#D4A62A" stroke-width="3"/><circle cx="248" cy="178" r="8" fill="#D4A62A"/><line x1="281" y1="230" x2="275" y2="166" stroke="#D4A62A" stroke-width="3"/><circle cx="275" cy="166" r="8" fill="#D4A62A"/><line x1="300" y1="230" x2="300" y2="160" stroke="#D4A62A" stroke-width="3"/><circle cx="300" cy="160" r="8" fill="#D4A62A"/><line x1="319" y1="230" x2="325" y2="166" stroke="#D4A62A" stroke-width="3"/><circle cx="325" cy="166" r="8" fill="#D4A62A"/><line x1="338" y1="230" x2="352" y2="178" stroke="#D4A62A" stroke-width="3"/><circle cx="352" cy="178" r="8" fill="#D4A62A"/>
+  <path d="M232 246 Q300 226 368 246" fill="none" stroke="#D4A62A" stroke-width="4"/>
+  <!-- kebaya beludru dengan bordir emas -->
+  <path d="M168 560 Q200 600 196 680 M432 560 Q400 600 404 680" fill="none" stroke="#D4A62A" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/>
+  <circle cx="300" cy="612" r="12" fill="#D4A62A"/><circle cx="300" cy="648" r="10" fill="#D4A62A"/>
+  <!-- pita motif daerah -->
+  <g><rect x="0" y="694" width="600" height="56" fill="#4A2A12"/><path d="M-28 750 Q-14 722 0 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M-6 750 Q8 722 22 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M16 750 Q30 722 44 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M38 750 Q52 722 66 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M60 750 Q74 722 88 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M82 750 Q96 722 110 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M104 750 Q118 722 132 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M126 750 Q140 722 154 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M148 750 Q162 722 176 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M170 750 Q184 722 198 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M192 750 Q206 722 220 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M214 750 Q228 722 242 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M236 750 Q250 722 264 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M258 750 Q272 722 286 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M280 750 Q294 722 308 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M302 750 Q316 722 330 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M324 750 Q338 722 352 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M346 750 Q360 722 374 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M368 750 Q382 722 396 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M390 750 Q404 722 418 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M412 750 Q426 722 440 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M434 750 Q448 722 462 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M456 750 Q470 722 484 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M478 750 Q492 722 506 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M500 750 Q514 722 528 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M522 750 Q536 722 550 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M544 750 Q558 722 572 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M566 750 Q580 722 594 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M588 750 Q602 722 616 694 " fill="none" stroke="#D4A62A" stroke-width="7"/><path d="M610 750 Q624 722 638 694 " fill="none" stroke="#D4A62A" stroke-width="7"/></g>
+  <rect x="0" y="690" width="600" height="4" fill="#D4A62A"/>
+</svg>

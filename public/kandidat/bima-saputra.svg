@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750" role="img" aria-label="Ilustrasi Bima Saputra, busana adat Bali dengan udeng">
+  <title>Ilustrasi Bima Saputra, busana adat Bali dengan udeng</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E3D2A"/><stop offset="1" stop-color="#4A1010"/>
+    </linearGradient>
+    <pattern id="kawung" width="48" height="48" patternUnits="userSpaceOnUse">
+      <g fill="#D4A62A" fill-opacity="0.13">
+        <ellipse cx="15" cy="15" rx="5" ry="10" transform="rotate(-45 15 15)"/>
+        <ellipse cx="33" cy="15" rx="5" ry="10" transform="rotate(45 33 15)"/>
+        <ellipse cx="15" cy="33" rx="5" ry="10" transform="rotate(45 15 33)"/>
+        <ellipse cx="33" cy="33" rx="5" ry="10" transform="rotate(-45 33 33)"/>
+        <circle cx="24" cy="24" r="2.5"/>
+      </g>
+    </pattern>
+    <radialGradient id="halo" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#D4A62A" stop-opacity="0.55"/><stop offset="1" stop-color="#D4A62A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <rect width="600" height="750" fill="url(#kawung)"/>
+  <circle cx="300" cy="300" r="260" fill="url(#halo)"/>
+  <!-- lengkung gunungan emas -->
+  <path d="M300 70 C 420 190 520 330 500 470 L 500 750 L 100 750 L 100 470 C 80 330 180 190 300 70 Z" fill="none" stroke="#D4A62A" stroke-width="4" stroke-opacity="0.85"/>
+  <path d="M300 96 C 405 205 492 335 474 466 L 474 750 M126 750 L 126 466 C 108 335 195 205 300 96" fill="none" stroke="#D4A62A" stroke-width="1.5" stroke-opacity="0.5"/>
+  <path d="M60 750 C 70 560 170 448 300 440 C 430 448 530 560 540 750 Z" fill="#F2EEE6"/>
+  <path d="M228 452 L300 580 L372 452" fill="none" stroke="#D4A62A" stroke-width="14" stroke-linejoin="round"/>
+  <rect x="266" y="364" width="68" height="90" rx="28" fill="#B57548"/>
+  
+  <circle cx="300" cy="300" r="80" fill="#B57548"/>
+  <path d="M222 300 Q226 224 300 216 Q374 224 378 300 Q300 270 222 300 Z" fill="#1B120C"/>
+  <!-- udeng Bali -->
+  <path d="M212 286 Q214 212 300 202 Q386 212 388 286 Q300 250 212 286 Z" fill="#FBF8F2" stroke="#D8CFC0" stroke-width="3"/>
+  <path d="M260 224 L300 150 L340 224 Z" fill="#FBF8F2" stroke="#D8CFC0" stroke-width="3"/>
+  <path d="M220 262 Q300 232 380 262" fill="none" stroke="#D4A62A" stroke-width="5"/>
+  <circle cx="300" cy="190" r="7" fill="#D4A62A"/>
+  <!-- saput emas -->
+  <path d="M96 700 C 140 610 220 590 300 640 C 380 590 460 610 504 700 L 520 750 L 80 750 Z" fill="#D4A62A"/>
+  <path d="M110 712 C 160 640 230 626 300 668 C 370 626 440 640 490 712" fill="none" stroke="#7A1F1F" stroke-width="4"/>
+  <!-- pita motif daerah -->
+  <g><rect x="0" y="694" width="28" height="28" fill="#111111"/><rect x="28" y="694" width="28" height="28" fill="#F5F2EA"/><rect x="56" y="694" width="28" height="28" fill="#111111"/><rect x="84" y="694" width="28" height="28" fill="#F5F2EA"/><rect x="112" y="694" width="28" height="28" fill="#111111"/><rect x="140" y="694" width="28" height="28" fill="#F5F2EA"/><rect x="168" y="694" width="28" height="28" fill="#111111"/><rect x="196" y="694" width="28" height="28" fill="#F5F2EA"/><rect x="224" y="694" width="28" height="28" fill="#111111"/><rect x="252" y="694" width="28" height="28" fill="#F5F2EA"/><rect x="280" y="694" width="28" height="28" fill="#111111"/><rect x="308" y="694" width="28" height="28" fill="#F5F2EA"/><rect x="336" y="694" width="28" height="28" fill="#111111"/><rect x="364" y="694" width="28" height="28" fill="#F5F2EA"/><rect x="392" y="694" width="28" height="28" fill="#111111"/><rect x="420" y="694" width="28" height="28" fill="#F5F2EA"/><rect x="448" y="694" width="28" height="28" fill="#111111"/><rect x="476" y="694" width="28" height="28" fill="#F5F2EA"/><rect x="504" y="694" width="28" height="28" fill="#111111"/><rect x="532" y="694" width="28" height="28" fill="#F5F2EA"/><rect x="560" y="694" width="28" height="28" fill="#111111"/><rect x="588" y="694" width="28" height="28" fill="#F5F2EA"/><rect x="0" y="722" width="28" height="28" fill="#F5F2EA"/><rect x="28" y="722" width="28" height="28" fill="#111111"/><rect x="56" y="722" width="28" height="28" fill="#F5F2EA"/><rect x="84" y="722" width="28" height="28" fill="#111111"/><rect x="112" y="722" width="28" height="28" fill="#F5F2EA"/><rect x="140" y="722" width="28" height="28" fill="#111111"/><rect x="168" y="722" width="28" height="28" fill="#F5F2EA"/><rect x="196" y="722" width="28" height="28" fill="#111111"/><rect x="224" y="722" width="28" height="28" fill="#F5F2EA"/><rect x="252" y="722" width="28" height="28" fill="#111111"/><rect x="280" y="722" width="28" height="28" fill="#F5F2EA"/><rect x="308" y="722" width="28" height="28" fill="#111111"/><rect x="336" y="722" width="28" height="28" fill="#F5F2EA"/><rect x="364" y="722" width="28" height="28" fill="#111111"/><rect x="392" y="722" width="28" height="28" fill="#F5F2EA"/><rect x="420" y="722" width="28" height="28" fill="#111111"/><rect x="448" y="722" width="28" height="28" fill="#F5F2EA"/><rect x="476" y="722" width="28" height="28" fill="#111111"/><rect x="504" y="722" width="28" height="28" fill="#F5F2EA"/><rect x="532" y="722" width="28" height="28" fill="#111111"/><rect x="560" y="722" width="28" height="28" fill="#F5F2EA"/><rect x="588" y="722" width="28" height="28" fill="#111111"/></g>
+  <rect x="0" y="690" width="600" height="4" fill="#D4A62A"/>
+</svg>

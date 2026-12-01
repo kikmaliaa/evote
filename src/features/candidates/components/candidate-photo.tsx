@@ -40,6 +40,8 @@ export function CandidatePhoto({
           fill
           sizes={sizes}
           priority={priority}
+          // SVG (ilustrasi lokal) tidak perlu dioptimasi & ditolak optimizer Next secara default
+          unoptimized={src.endsWith(".svg")}
           className="object-cover"
           onError={() => setFailed(true)}
         />

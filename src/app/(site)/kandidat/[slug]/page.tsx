@@ -25,6 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = event ? await getCandidateBySlug(event.id, slug) : null;
   if (!event || !c) return { title: "Kandidat tidak ditemukan" };
 
+  // Platform sosmed tidak merender SVG: pakai versi PNG untuk preview link.
+  const ogImage = c.photo_url?.endsWith(".svg") ? c.photo_url.replace(/\.svg$/, ".png") : c.photo_url;
   const title = `Dukung ${c.name} (No. ${c.number})`;
   const description =
     `Vote ${c.name} dari ${c.origin ?? "Indonesia"} di ${event.name}! ${c.description ?? ""}`.trim();
@@ -36,13 +38,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       type: "profile",
-      images: c.photo_url ? [{ url: c.photo_url, alt: c.name }] : undefined,
+      images: ogImage ? [{ url: ogImage, alt: c.name }] : undefined,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: c.photo_url ? [c.photo_url] : undefined,
+      images: ogImage ? [ogImage] : undefined,
     },
   };
 }

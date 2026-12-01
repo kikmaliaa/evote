@@ -18,6 +18,10 @@ check("checkbox tidak dicentang -> false", (() => { const r = candidateSchema.sa
 check("foto http:// ditolak (wajib https)", err(candidateSchema.safeParse({ name: "Ab", slug: "", number: "1", origin: "", category: "", photo_url: "http://x.com/a.jpg", description: "" }), "photo_url"));
 check("vote_count dari form diabaikan", c.success && !("vote_count" in c.data));
 
+check("foto path lokal /kandidat/x.svg diterima", candidateSchema.safeParse({ name: "Ab", slug: "", number: "1", origin: "", category: "", photo_url: "/kandidat/alya-putri.svg", description: "" }).success);
+check("foto //evil.com ditolak", err(candidateSchema.safeParse({ name: "Ab", slug: "", number: "1", origin: "", category: "", photo_url: "//evil.com/a.svg", description: "" }), "photo_url"));
+check("foto javascript: ditolak", err(candidateSchema.safeParse({ name: "Ab", slug: "", number: "1", origin: "", category: "", photo_url: "javascript:alert(1)", description: "" }), "photo_url"));
+
 const base = { type: "ballot", name: "Paket 100", description: "", image_url: "", price: "100000", bonus_votes: "100", stock: "", sort_order: "4" };
 const p = productSchema.safeParse(base);
 check("produk valid, stok kosong -> null (tak terbatas)", p.success && p.data.stock === null && p.data.price === 100000);

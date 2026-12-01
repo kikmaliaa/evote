@@ -40,3 +40,9 @@ set type        = excluded.type,
     bonus_votes = excluded.bonus_votes,
     sort_order  = excluded.sort_order,
     is_active   = true;
+
+-- Foto kandidat: ilustrasi busana adat sesuai daerah asal (nama kandidat tidak diubah)
+update public.candidates c
+set photo_url = '/kandidat/' || c.slug || '.svg'
+where c.event_id = 'e0000000-0000-4000-8000-000000000001'
+  and c.slug in ('alya-putri', 'raka-pratama', 'nadia-safitri', 'bima-saputra', 'sekar-ayu', 'daniel-situmorang');

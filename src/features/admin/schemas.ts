@@ -9,7 +9,11 @@ const optionalText = z
 const optionalUrl = z
   .string()
   .trim()
-  .refine((v) => v === "" || /^https:\/\/\S+$/.test(v), "Harus URL https://")
+  // URL https:// atau path aset lokal di /public (mis. /kandidat/alya-putri.svg)
+  .refine(
+    (v) => v === "" || /^https:\/\/\S+$/.test(v) || /^\/(?!\/)[\w\-./]+$/.test(v),
+    "Harus URL https:// atau path lokal /...",
+  )
   .transform((v) => (v === "" ? null : v));
 const checkbox = z.preprocess((v) => v === "on" || v === "true" || v === true, z.boolean());
 const int = (min: number, msg: string) =>
