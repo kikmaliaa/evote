@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 /* Mode gelap berbasis class (.dark di <html>), dikendalikan theme toggle. */
 @custom-variant dark (&:is(.dark *));
