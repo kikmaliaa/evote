@@ -9,7 +9,7 @@ import { getVotingState } from "@/features/events/utils";
 import { VotingStatusBadge } from "@/features/events/components/voting-status-badge";
 import { adminListCandidates, adminListOrders, getEventStats } from "@/features/admin/queries";
 import { setEventStatus } from "@/features/admin/actions";
-import { ConfirmSubmitButton } from "@/features/admin/components/submit-button";
+import { ConfirmSubmitButton } from "@/components/submit-button";
 import { LiveLeaderboard } from "@/features/candidates/components/live-leaderboard";
 import { ORDER_STATUS } from "@/features/orders/utils";
 import { formatDateTime, formatNumber, formatRupiah } from "@/lib/format";

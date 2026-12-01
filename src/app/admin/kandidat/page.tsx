@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/page-header";
 import { getCurrentEvent } from "@/features/events/queries";
 import { adminListCandidates } from "@/features/admin/queries";
 import { deleteCandidate, toggleActive } from "@/features/admin/actions";
-import { ConfirmSubmitButton, SubmitButton } from "@/features/admin/components/submit-button";
+import { ConfirmSubmitButton, SubmitButton } from "@/components/submit-button";
 import { CandidatePhoto } from "@/features/candidates/components/candidate-photo";
 import { formatNumber } from "@/lib/format";
 

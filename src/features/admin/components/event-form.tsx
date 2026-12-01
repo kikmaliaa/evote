@@ -7,7 +7,7 @@ import type { EventRow } from "@/types";
 import { updateEvent } from "../actions";
 import type { FormState } from "../schemas";
 import { FormError } from "./form-error";
-import { SubmitButton } from "./submit-button";
+import { SubmitButton } from "@/components/submit-button";
 
 export function EventForm({ event }: { event: EventRow }) {
   const [state, action] = useActionState<FormState, FormData>(updateEvent.bind(null, event.id), {});

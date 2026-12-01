@@ -8,7 +8,7 @@ import type { Product } from "@/types";
 import { saveProduct } from "../actions";
 import type { FormState } from "../schemas";
 import { FormError } from "./form-error";
-import { SubmitButton } from "./submit-button";
+import { SubmitButton } from "@/components/submit-button";
 
 export function ProductForm({
   product,

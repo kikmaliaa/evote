@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { CheckCircle2, FlaskConical, XCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { SubmitButton } from "@/components/submit-button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { getOrderWithItems } from "@/features/orders/queries";
 import { OrderSummary } from "@/features/orders/components/order-summary";
@@ -40,18 +40,18 @@ export default async function MockGatewayPage({ params }: { params: Promise<{ or
 
       <div className="grid gap-2 sm:grid-cols-2">
         <form action={pay}>
-          <Button
-            type="submit"
+          <SubmitButton
             size="lg"
+            pendingText="Memproses pembayaran…"
             className="w-full bg-success text-success-foreground hover:bg-success/90"
           >
             <CheckCircle2 aria-hidden /> Bayar Sukses
-          </Button>
+          </SubmitButton>
         </form>
         <form action={fail}>
-          <Button type="submit" size="lg" variant="outline" className="w-full">
+          <SubmitButton size="lg" variant="outline" pendingText="Memproses…" className="w-full">
             <XCircle className="text-destructive" aria-hidden /> Simulasikan Gagal
-          </Button>
+          </SubmitButton>
         </form>
       </div>
 

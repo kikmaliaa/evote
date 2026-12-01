@@ -8,7 +8,7 @@ import type { Candidate } from "@/types";
 import { saveCandidate } from "../actions";
 import type { FormState } from "../schemas";
 import { FormError } from "./form-error";
-import { SubmitButton } from "./submit-button";
+import { SubmitButton } from "@/components/submit-button";
 
 export function CandidateForm({ candidate, nextNumber }: { candidate?: Candidate; nextNumber?: number }) {
   const [state, action] = useActionState<FormState, FormData>(

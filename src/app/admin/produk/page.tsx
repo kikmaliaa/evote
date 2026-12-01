@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/page-header";
 import { getCurrentEvent } from "@/features/events/queries";
 import { adminListProducts } from "@/features/admin/queries";
 import { deleteProduct, toggleActive } from "@/features/admin/actions";
-import { ConfirmSubmitButton, SubmitButton } from "@/features/admin/components/submit-button";
+import { ConfirmSubmitButton, SubmitButton } from "@/components/submit-button";
 import { pricePerVote } from "@/features/shop/utils";
 import { formatNumber, formatRupiah } from "@/lib/format";
 import type { Product } from "@/types";
