@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
 /** Halaman yang wajib login. Pengecekan role admin dilakukan di layout /admin (butuh query DB). */
-const PROTECTED_PREFIXES = ["/wallet", "/checkout", "/keranjang", "/pembayaran", "/admin"];
+const PROTECTED_PREFIXES = ["/wallet", "/pembayaran", "/admin"];
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });

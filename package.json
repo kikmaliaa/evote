@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "db:test": "bash supabase/tests/run.sh",
-    "db:types": "npx supabase gen types typescript --project-id \"$SUPABASE_PROJECT_ID\" --schema public > src/types/database.ts && prettier --write src/types/database.ts"
+    "db:types": "npx supabase gen types typescript --project-id \"$SUPABASE_PROJECT_ID\" --schema public > src/types/database.ts && prettier --write src/types/database.ts",
+    "test:payments": "MOCK_PAYMENT_SECRET=test-secret-0123456789abcdef SUPABASE_SERVICE_ROLE_KEY=x MIDTRANS_SERVER_KEY=SB-Mid-server-test NODE_OPTIONS=--conditions=react-server tsx scripts/test-payments.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -40,6 +41,7 @@
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

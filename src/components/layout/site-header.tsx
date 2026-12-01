@@ -8,6 +8,7 @@ import { formatNumber } from "@/lib/format";
 import { DesktopNav } from "./desktop-nav";
 import { ThemeToggle } from "./theme-toggle";
 import { UserMenu } from "./user-menu";
+import { CartButton } from "@/features/shop/components/cart-button";
 
 export async function SiteHeader() {
   const [user, event] = await Promise.all([getCurrentUser(), getCurrentEvent()]);
@@ -27,6 +28,7 @@ export async function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
+          <CartButton />
           {user ? (
             <>
               <Link

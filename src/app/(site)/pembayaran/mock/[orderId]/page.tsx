@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import { notFound, redirect } from "next/navigation";
+import { CheckCircle2, FlaskConical, XCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { getOrderWithItems } from "@/features/orders/queries";
+import { OrderSummary } from "@/features/orders/components/order-summary";
+import { simulateMockPayment } from "@/features/payments/actions";
+import { formatRupiah } from "@/lib/format";
+
+export const metadata: Metadata = { title: "Pembayaran (Simulasi)", robots: { index: false } };
+export const dynamic = "force-dynamic";
+
+/** Halaman "gateway" simulasi. Di produksi, ini digantikan halaman Snap Midtrans. */
+export default async function MockGatewayPage({ params }: { params: Promise<{ orderId: string }> }) {
+  const { orderId } = await params;
+  const order = await getOrderWithItems(orderId);
+  if (!order) notFound();
+  if (order.status !== "pending") redirect(`/pembayaran/${order.id}`);
+
+  const pay = simulateMockPayment.bind(null, order.id, "paid");
+  const fail = simulateMockPayment.bind(null, order.id, "failed");
+
+  return (
+    <div className="mx-auto max-w-lg space-y-6 px-4 py-10">
+      <Alert variant="warning">
+        <FlaskConical />
+        <AlertTitle>Mode Simulasi</AlertTitle>
+        <AlertDescription>
+          Ini gateway pembayaran tiruan untuk demo. Tidak ada uang sungguhan yang ditarik. Hasilnya dikirim
+          sebagai notifikasi bertanda tangan (HMAC) dan diverifikasi server, sama seperti webhook gateway
+          asli.
+        </AlertDescription>
+      </Alert>
+
+      <div className="space-y-1 text-center">
+        <p className="text-muted-foreground text-sm">Total pembayaran</p>
+        <p className="text-4xl font-extrabold tabular-nums">{formatRupiah(order.total)}</p>
+      </div>
+
+      <div className="grid gap-2 sm:grid-cols-2">
+        <form action={pay}>
+          <Button
+            type="submit"
+            size="lg"
+            className="bg-success text-success-foreground hover:bg-success/90 w-full"
+          >
+            <CheckCircle2 aria-hidden /> Bayar Sukses
+          </Button>
+        </form>
+        <form action={fail}>
+          <Button type="submit" size="lg" variant="outline" className="w-full">
+            <XCircle className="text-destructive" aria-hidden /> Simulasikan Gagal
+          </Button>
+        </form>
+      </div>
+
+      <OrderSummary order={order} items={order.order_items} />
+    </div>
+  );
+}
