@@ -7,7 +7,7 @@ Website e-voting untuk event kompetisi. Hak suara (vote credit) **tidak gratis**
 
 Setelah pembayaran terverifikasi server, vote masuk ke wallet user. User lalu bisa membagikan vote ke finalis mana pun, dan leaderboard ter-update **real-time**.
 
-> 🔗 **Live demo:** _isi URL Vercel di sini_
+> 🔗 **Live demo:** https://evote-woad.vercel.app
 > 📦 **Repo:** https://github.com/kikmaliaa/evote
 
 ---
