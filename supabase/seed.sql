@@ -64,15 +64,15 @@ values (
 -- ---------------------------------------------------------------------------
 insert into public.candidates (event_id, slug, number, name, origin, category, photo_url, description) values
   ('e0000000-0000-4000-8000-000000000001', 'alya-putri',     1, 'Alya Putri',     'Bandung, Jawa Barat',        'Vokal',
-   '/kandidat/alya-putri.svg', 'Penyanyi pop-jazz yang memadukan musik tradisional Sunda dengan aransemen modern.'),
+   '/kandidat/alya-putri.jpg', 'Penyanyi pop-jazz yang memadukan musik tradisional Sunda dengan aransemen modern.'),
   ('e0000000-0000-4000-8000-000000000001', 'raka-pratama',   2, 'Raka Pratama',   'Surabaya, Jawa Timur',       'Instrumen',
-   '/kandidat/raka-pratama.svg', 'Gitaris fingerstyle yang viral lewat cover lagu daerah di media sosial.'),
+   '/kandidat/raka-pratama.jpg', 'Gitaris fingerstyle yang viral lewat cover lagu daerah di media sosial.'),
   ('e0000000-0000-4000-8000-000000000001', 'nadia-safitri',  3, 'Nadia Safitri',  'Makassar, Sulawesi Selatan', 'Tari',
-   '/kandidat/nadia-safitri.svg', 'Penari kontemporer yang mengangkat gerak tari Pakarena ke panggung modern.'),
+   '/kandidat/nadia-safitri.jpg', 'Penari kontemporer yang mengangkat gerak tari Pakarena ke panggung modern.'),
   ('e0000000-0000-4000-8000-000000000001', 'bima-saputra',   4, 'Bima Saputra',   'Denpasar, Bali',             'Instrumen',
-   '/kandidat/bima-saputra.svg', 'Pemain gamelan dan produser musik elektronik dengan sentuhan etnik Bali.'),
+   '/kandidat/bima-saputra.jpg', 'Pemain gamelan dan produser musik elektronik dengan sentuhan etnik Bali.'),
   ('e0000000-0000-4000-8000-000000000001', 'sekar-ayu',      5, 'Sekar Ayu',      'Yogyakarta, DIY',            'Tari',
-   '/kandidat/sekar-ayu.svg', 'Penari klasik Jawa yang aktif mengajar tari untuk anak-anak di kampungnya.'),
+   '/kandidat/sekar-ayu.jpg', 'Penari klasik Jawa yang aktif mengajar tari untuk anak-anak di kampungnya.'),
   ('e0000000-0000-4000-8000-000000000001', 'daniel-situmorang', 6, 'Daniel Situmorang', 'Medan, Sumatera Utara', 'Vokal',
    '/kandidat/daniel-situmorang.svg', 'Penyanyi bariton dengan karakter suara khas Batak dan pengalaman paduan suara internasional.')
 on conflict (event_id, slug) do nothing;
