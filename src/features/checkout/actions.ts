@@ -42,6 +42,8 @@ export async function checkout(items: { productId: string; qty: number }[]): Pro
     revalidatePath("/wallet");
     return { ok: true, redirectUrl };
   } catch (e) {
-    return { ok: false, error: `Gagal menghubungi payment gateway: ${(e as Error).message}` };
+    // Detail (mis. env belum di-set) hanya di log server, jangan tampilkan ke pengunjung.
+    console.error("[checkout] gagal membuat pembayaran:", e);
+    return { ok: false, error: "Layanan pembayaran sedang tidak tersedia. Coba lagi beberapa saat." };
   }
 }
