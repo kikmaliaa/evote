@@ -1,26 +1,116 @@
 @import "tailwindcss";
 
+/* Mode gelap berbasis class (.dark di <html>), dikendalikan theme toggle. */
+@custom-variant dark (&:is(.dark *));
+
+/* =============================================================================
+   Design tokens
+   - Warna semantik (bukan "blue-500") supaya komponen konsisten & dark mode gratis.
+   - Format variabel mengikuti konvensi shadcn/ui.
+   ============================================================================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.75rem;
+
+  --background: oklch(0.99 0.004 286);
+  --foreground: oklch(0.21 0.03 278);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+
+  /* Brand: indigo-violet (primary) + amber "trofi" (accent) */
+  --primary: oklch(0.51 0.23 277);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.015 280);
+  --secondary-foreground: oklch(0.3 0.08 278);
+  --accent: oklch(0.83 0.16 80);
+  --accent-foreground: oklch(0.28 0.06 60);
+  --muted: oklch(0.965 0.008 280);
+  --muted-foreground: oklch(0.5 0.03 278);
+
+  --success: oklch(0.62 0.16 152);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.78 0.16 75);
+  --warning-foreground: oklch(0.28 0.06 60);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.91 0.012 280);
+  --input: oklch(0.91 0.012 280);
+  --ring: oklch(0.51 0.23 277);
+}
+
+.dark {
+  --background: oklch(0.17 0.025 278);
+  --foreground: oklch(0.96 0.01 280);
+  --card: oklch(0.22 0.03 278);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.22 0.03 278);
+  --popover-foreground: var(--foreground);
+
+  --primary: oklch(0.68 0.19 277);
+  --primary-foreground: oklch(0.16 0.03 278);
+  --secondary: oklch(0.28 0.04 278);
+  --secondary-foreground: oklch(0.93 0.02 280);
+  --accent: oklch(0.83 0.15 80);
+  --accent-foreground: oklch(0.22 0.05 60);
+  --muted: oklch(0.26 0.03 278);
+  --muted-foreground: oklch(0.72 0.03 280);
+
+  --success: oklch(0.7 0.15 152);
+  --success-foreground: oklch(0.16 0.03 152);
+  --warning: oklch(0.8 0.15 75);
+  --warning-foreground: oklch(0.22 0.05 60);
+  --destructive: oklch(0.65 0.2 27);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.32 0.03 278);
+  --input: oklch(0.32 0.03 278);
+  --ring: oklch(0.68 0.19 277);
 }
 
 @theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  /* Focus state yang jelas untuk navigasi keyboard */
+  :focus-visible {
+    @apply outline-ring outline-2 outline-offset-2;
+  }
 }

@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# E-Vote: Nusantara Youth Awards
 
-## Getting Started
+Website e-voting yang hak suaranya (vote credit) **hanya** didapat dari **pembelian produk** (tiket) atau **pembelian ballot** (paket vote).
 
-First, run the development server:
+> README lengkap (ERD, deploy, akun demo, alur testing pembayaran) disusun di Tahap 6.
 
+## Stack
+Next.js 15 (App Router) · TypeScript strict · Tailwind CSS v4 · shadcn/ui · Supabase (Postgres, Auth, Realtime, RLS) · Vercel
+
+## Setup lokal (Tahap 1)
+
+1. **Buat project Supabase** (gratis) di https://supabase.com, region Singapore.
+2. **Jalankan SQL** di *Supabase Dashboard → SQL Editor*, berurutan:
+   1. `supabase/migrations/20261201000000_init.sql`
+   2. `supabase/seed.sql`
+3. **Env**: salin `.env.example` ke `.env.local`, lalu isi dari *Project Settings → API*.
+4. Jalankan:
+   ```bash
+   npm install
+   npm run dev
+   ```
+   Buka http://localhost:3000. Halaman cek setup akan menampilkan 6 kandidat dan 5 produk.
+
+## Akun demo
+| Role  | Email              | Password  | Catatan                         |
+|-------|--------------------|-----------|---------------------------------|
+| Admin | admin@evote.demo   | Admin123! | akses dashboard admin           |
+| User  | user@evote.demo    | Demo123!  | saldo awal 25 vote (order PAID) |
+
+## Desain keamanan (ringkas)
+- Harga & bonus vote disimpan di DB. Client hanya mengirim `product_id + qty` ke RPC `create_order`.
+- Saldo **hanya** bertambah lewat `mark_order_paid()`, yang hanya bisa dieksekusi `service_role` (webhook server). Fungsi ini **idempotent**: dijaga row lock dan unique index ledger per order.
+- `cast_vote()` bersifat atomic: kunci baris wallet (`FOR UPDATE`) → validasi (jumlah > 0, ≤ saldo, event aktif) → kurangi saldo → tambah skor → catat ke `votes` + `wallet_ledger`.
+- RLS di semua tabel: data finansial read-only milik sendiri, master data hanya bisa di-CRUD admin.
+- `vote_count` kandidat tidak bisa diubah manual, bahkan oleh admin (dijaga trigger).
+
+## Tes database
+Menguji migration, seed, dan 25 aturan bisnis/keamanan (termasuk race condition 20 vote paralel) di Postgres lokal:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run db:test
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
