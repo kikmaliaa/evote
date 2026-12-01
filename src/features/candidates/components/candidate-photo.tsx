@@ -23,7 +23,7 @@ export function CandidatePhoto({
 }) {
   const [failed, setFailed] = useState(false);
   return (
-    <div className={cn("from-primary/20 to-accent/30 relative overflow-hidden bg-gradient-to-br", className)}>
+    <div className={cn("relative overflow-hidden bg-gradient-to-br from-primary/20 to-accent/30", className)}>
       {src && !failed ? (
         <Image
           src={src}
@@ -36,7 +36,7 @@ export function CandidatePhoto({
         />
       ) : (
         <span
-          className={cn("text-primary absolute inset-0 grid place-items-center font-bold", initialsClassName)}
+          className={cn("absolute inset-0 grid place-items-center font-bold text-primary", initialsClassName)}
           aria-label={name}
         >
           {initials(name)}

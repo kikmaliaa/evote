@@ -20,14 +20,14 @@ function SheetContent({
       <SheetPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50" />
       <SheetPrimitive.Content
         className={cn(
-          "bg-background fixed inset-y-0 z-50 flex h-full w-3/4 max-w-sm flex-col gap-4 p-6 shadow-lg",
+          "fixed inset-y-0 z-50 flex h-full w-3/4 max-w-sm flex-col gap-4 bg-background p-6 shadow-lg",
           side === "right" ? "right-0 border-l" : "left-0 border-r",
           className,
         )}
         {...props}
       >
         {children}
-        <SheetPrimitive.Close className="focus-visible:ring-ring/50 absolute top-4 right-4 rounded-sm opacity-70 hover:opacity-100 focus-visible:ring-[3px]">
+        <SheetPrimitive.Close className="absolute top-4 right-4 rounded-sm opacity-70 hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50">
           <XIcon className="size-5" />
           <span className="sr-only">Tutup menu</span>
         </SheetPrimitive.Close>

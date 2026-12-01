@@ -27,7 +27,7 @@ function AvatarFallback({ className, ...props }: React.ComponentProps<typeof Ava
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "bg-secondary text-secondary-foreground flex size-full items-center justify-center rounded-full text-sm font-semibold",
+        "flex size-full items-center justify-center rounded-full bg-secondary text-sm font-semibold text-secondary-foreground",
         className,
       )}
       {...props}

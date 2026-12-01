@@ -66,7 +66,7 @@ export default async function CandidateDetailPage({ params }: Props) {
     <div className="mx-auto max-w-5xl px-4 py-6 sm:py-10">
       <Link
         href="/kandidat"
-        className="text-muted-foreground hover:text-foreground mb-5 inline-flex items-center gap-1 text-sm font-medium"
+        className="mb-5 inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-4" aria-hidden /> Semua kandidat
       </Link>
@@ -89,7 +89,7 @@ export default async function CandidateDetailPage({ params }: Props) {
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{candidate.name}</h1>
             {candidate.origin && (
-              <p className="text-muted-foreground flex items-center gap-1.5">
+              <p className="flex items-center gap-1.5 text-muted-foreground">
                 <MapPin className="size-4" aria-hidden /> {candidate.origin}
               </p>
             )}
@@ -100,11 +100,11 @@ export default async function CandidateDetailPage({ params }: Props) {
           {candidate.description && (
             <section className="space-y-2">
               <h2 className="font-semibold">Profil</h2>
-              <p className="text-muted-foreground leading-relaxed">{candidate.description}</p>
+              <p className="leading-relaxed text-muted-foreground">{candidate.description}</p>
             </section>
           )}
 
-          <div className="bg-background/90 sticky bottom-20 mt-auto flex gap-2 rounded-xl py-2 backdrop-blur md:static md:bg-transparent md:p-0">
+          <div className="sticky bottom-20 mt-auto flex gap-2 rounded-xl bg-background/90 py-2 backdrop-blur md:static md:bg-transparent md:p-0">
             <VoteCta
               votingState={state}
               isLoggedIn={!!user}

@@ -65,7 +65,7 @@ export function WalletTabs({
             description="Saldo bertambah setelah pembelian lunas, dan berkurang saat kamu vote."
           />
         ) : (
-          <ul className="bg-card divide-y rounded-xl border">
+          <ul className="divide-y rounded-xl border bg-card">
             {ledger.map((l) => {
               const credit = l.delta > 0;
               return (
@@ -84,7 +84,7 @@ export function WalletTabs({
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium">{l.note ?? (credit ? "Pembelian" : "Vote")}</p>
-                    <p className="text-muted-foreground text-xs">{formatDateTime(l.created_at)}</p>
+                    <p className="text-xs text-muted-foreground">{formatDateTime(l.created_at)}</p>
                   </div>
                   <p className={cn("font-bold tabular-nums", credit ? "text-success" : "text-foreground")}>
                     {credit ? "+" : ""}
@@ -101,30 +101,30 @@ export function WalletTabs({
         {orders.length === 0 ? (
           <EmptyState icon={Receipt} title="Belum ada pesanan" />
         ) : (
-          <ul className="bg-card divide-y rounded-xl border">
+          <ul className="divide-y rounded-xl border bg-card">
             {orders.map((o) => {
               const s = ORDER_STATUS[o.status];
               return (
                 <li key={o.id}>
                   <Link
                     href={`/pembayaran/${o.id}`}
-                    className="hover:bg-secondary/50 focus-visible:bg-secondary/50 flex items-center gap-3 p-4 transition-colors focus-visible:outline-none"
+                    className="flex items-center gap-3 p-4 transition-colors hover:bg-secondary/50 focus-visible:bg-secondary/50 focus-visible:outline-none"
                   >
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-mono text-sm font-semibold">{o.code}</span>
                         <Badge variant={s.variant}>{s.label}</Badge>
                       </div>
-                      <p className="text-muted-foreground truncate text-sm">
+                      <p className="truncate text-sm text-muted-foreground">
                         {o.order_items.map((i) => `${i.product_name} ×${i.qty}`).join(", ")}
                       </p>
-                      <p className="text-muted-foreground text-xs">{formatDateTime(o.created_at)}</p>
+                      <p className="text-xs text-muted-foreground">{formatDateTime(o.created_at)}</p>
                     </div>
                     <div className="text-right">
                       <p className="font-bold tabular-nums">{formatRupiah(o.total)}</p>
-                      <p className="text-primary text-xs">+{formatNumber(o.total_votes)} vote</p>
+                      <p className="text-xs text-primary">+{formatNumber(o.total_votes)} vote</p>
                     </div>
-                    <ChevronRight className="text-muted-foreground size-4" aria-hidden />
+                    <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
                   </Link>
                 </li>
               );
@@ -137,7 +137,7 @@ export function WalletTabs({
         {votes.length === 0 ? (
           <EmptyState icon={Vote} title="Belum ada vote" description="Dukung finalis favoritmu sekarang." />
         ) : (
-          <ul className="bg-card divide-y rounded-xl border">
+          <ul className="divide-y rounded-xl border bg-card">
             {votes.map((v) => (
               <li key={v.id} className="flex items-center gap-3 p-4">
                 <div className="min-w-0 flex-1">
@@ -148,9 +148,9 @@ export function WalletTabs({
                   ) : (
                     <p className="font-medium">Kandidat dihapus</p>
                   )}
-                  <p className="text-muted-foreground text-xs">{formatDateTime(v.created_at)}</p>
+                  <p className="text-xs text-muted-foreground">{formatDateTime(v.created_at)}</p>
                 </div>
-                <p className="text-primary font-bold tabular-nums">{formatNumber(v.amount)} vote</p>
+                <p className="font-bold text-primary tabular-nums">{formatNumber(v.amount)} vote</p>
               </li>
             ))}
           </ul>

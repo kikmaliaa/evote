@@ -143,7 +143,7 @@ export function VoteDialog({
                     onClick={() => setAmount(n)}
                     aria-pressed={amount === n}
                     className={cn(
-                      "focus-visible:ring-ring/50 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:ring-[3px] focus-visible:outline-none",
+                      "rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
                       amount === n
                         ? "border-primary bg-primary text-primary-foreground"
                         : "hover:bg-secondary",
@@ -168,7 +168,7 @@ export function VoteDialog({
               <DialogTitle>Konfirmasi vote</DialogTitle>
               <DialogDescription>Vote yang sudah diberikan tidak dapat dibatalkan.</DialogDescription>
             </DialogHeader>
-            <dl className="bg-secondary/60 space-y-2 rounded-lg p-4 text-sm">
+            <dl className="space-y-2 rounded-lg bg-secondary/60 p-4 text-sm">
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Kandidat</dt>
                 <dd className="font-semibold">
@@ -177,7 +177,7 @@ export function VoteDialog({
               </div>
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Jumlah vote</dt>
-                <dd className="text-primary text-lg font-extrabold">{formatNumber(amount)}</dd>
+                <dd className="text-lg font-extrabold text-primary">{formatNumber(amount)}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">Sisa saldo</dt>
@@ -198,7 +198,7 @@ export function VoteDialog({
 
         {step === "done" && (
           <div className="space-y-5 py-2 text-center" role="status">
-            <span className="bg-success/10 text-success mx-auto grid size-16 place-items-center rounded-full">
+            <span className="mx-auto grid size-16 place-items-center rounded-full bg-success/10 text-success">
               <CheckCircle2 className="size-9" aria-hidden />
             </span>
             <div className="space-y-1">

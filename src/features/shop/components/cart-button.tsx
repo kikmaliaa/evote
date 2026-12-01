@@ -9,12 +9,12 @@ export function CartButton() {
   return (
     <Link
       href="/keranjang"
-      className="hover:bg-secondary focus-visible:ring-ring/50 relative grid size-10 place-items-center rounded-md transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
+      className="relative grid size-10 place-items-center rounded-md transition-colors hover:bg-secondary focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
       aria-label={count > 0 ? `Keranjang, ${count} item` : "Keranjang"}
     >
       <ShoppingCart className="size-5" aria-hidden />
       {count > 0 && (
-        <span className="bg-accent text-accent-foreground absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full px-1 text-[11px] font-bold">
+        <span className="absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-[11px] font-bold text-accent-foreground">
           {count > 99 ? "99+" : count}
         </span>
       )}

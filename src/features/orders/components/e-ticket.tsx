@@ -22,7 +22,7 @@ export function ETicket({
       {tickets.map((t) => (
         <div
           key={t.id}
-          className="from-primary relative overflow-hidden rounded-xl bg-gradient-to-br to-[oklch(0.4_0.2_300)] p-5 text-white"
+          className="relative overflow-hidden rounded-xl bg-gradient-to-br from-primary to-[oklch(0.4_0.2_300)] p-5 text-white"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-1">
@@ -41,7 +41,7 @@ export function ETicket({
           </div>
         </div>
       ))}
-      <p className="text-muted-foreground text-xs">Tunjukkan kode ini di pintu masuk venue.</p>
+      <p className="text-xs text-muted-foreground">Tunjukkan kode ini di pintu masuk venue.</p>
     </section>
   );
 }

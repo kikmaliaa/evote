@@ -38,7 +38,7 @@ export default async function WalletPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
-      <section className="from-primary relative overflow-hidden rounded-2xl bg-gradient-to-br to-[oklch(0.4_0.2_300)] p-6 text-white shadow-lg">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-[oklch(0.4_0.2_300)] p-6 text-white shadow-lg">
         <Ticket className="absolute -right-4 -bottom-6 size-36 rotate-12 opacity-10" aria-hidden />
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -57,7 +57,7 @@ export default async function WalletPage() {
           <Button
             asChild
             size="lg"
-            className="text-primary bg-white hover:bg-white/90"
+            className="bg-white text-primary hover:bg-white/90"
             disabled={balance === 0}
           >
             <Link href="/kandidat">

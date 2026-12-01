@@ -33,8 +33,8 @@ export function CandidateLiveStats({
       <LiveIndicator status={status} />
       <dl className="grid grid-cols-3 gap-2">
         {stats.map((s) => (
-          <div key={s.label} className="bg-card rounded-lg border p-3 text-center">
-            <dt className="text-muted-foreground text-xs">{s.label}</dt>
+          <div key={s.label} className="rounded-lg border bg-card p-3 text-center">
+            <dt className="text-xs text-muted-foreground">{s.label}</dt>
             <dd className="mt-1 text-lg font-bold tabular-nums">{s.value}</dd>
           </div>
         ))}

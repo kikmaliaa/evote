@@ -107,14 +107,14 @@ export default async function HomePage() {
         </h2>
         <ol className="grid gap-4 sm:grid-cols-3">
           {STEPS.map(({ icon: Icon, title, text }, i) => (
-            <li key={title} className="bg-card flex gap-4 rounded-xl border p-5">
-              <span className="bg-primary/10 text-primary grid size-11 shrink-0 place-items-center rounded-xl">
+            <li key={title} className="flex gap-4 rounded-xl border bg-card p-5">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
                 <Icon className="size-5" aria-hidden />
               </span>
               <div className="space-y-1">
-                <p className="text-primary text-xs font-semibold">Langkah {i + 1}</p>
+                <p className="text-xs font-semibold text-primary">Langkah {i + 1}</p>
                 <h3 className="font-semibold">{title}</h3>
-                <p className="text-muted-foreground text-sm">{text}</p>
+                <p className="text-sm text-muted-foreground">{text}</p>
               </div>
             </li>
           ))}
@@ -126,20 +126,20 @@ export default async function HomePage() {
         <div className="space-y-4 lg:col-span-3">
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-xl font-bold sm:text-2xl">
-              <Trophy className="text-accent size-6" aria-hidden /> Klasemen sementara
+              <Trophy className="size-6 text-accent" aria-hidden /> Klasemen sementara
             </h2>
             <Link
               href="/leaderboard"
-              className="text-primary flex items-center gap-1 text-sm font-semibold hover:underline"
+              className="flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
             >
               Lihat semua <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
           <LiveLeaderboard eventId={event.id} initial={candidates} limit={3} />
         </div>
-        <aside className="bg-secondary/50 space-y-3 rounded-xl border p-6 lg:col-span-2">
+        <aside className="space-y-3 rounded-xl border bg-secondary/50 p-6 lg:col-span-2">
           <h2 className="text-lg font-bold">Tentang event</h2>
-          <p className="text-muted-foreground leading-relaxed">{event.description}</p>
+          <p className="leading-relaxed text-muted-foreground">{event.description}</p>
           <Button asChild variant="link" className="px-0">
             <Link href="/kandidat">
               Kenali {candidates.length} finalis <ArrowRight aria-hidden />

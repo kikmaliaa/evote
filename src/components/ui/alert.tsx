@@ -29,7 +29,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
 }
 function AlertDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div className={cn("text-muted-foreground col-start-2 [&_p]:leading-relaxed", className)} {...props} />
+    <div className={cn("col-start-2 text-muted-foreground [&_p]:leading-relaxed", className)} {...props} />
   );
 }
 

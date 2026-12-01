@@ -19,7 +19,7 @@ export default async function Page({
     <div className="space-y-6">
       <div className="space-y-1 text-center">
         <h1 className="text-2xl font-bold">Masuk</h1>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-sm text-muted-foreground">
           Masuk untuk membeli vote dan mendukung finalis favoritmu.
         </p>
       </div>

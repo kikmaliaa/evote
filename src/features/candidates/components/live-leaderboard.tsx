@@ -49,7 +49,7 @@ export function LiveLeaderboard({
               <Link
                 href={`/kandidat/${c.slug}`}
                 className={cn(
-                  "bg-card focus-visible:ring-ring/50 flex items-center gap-3 rounded-xl border p-3 transition-all hover:shadow-sm focus-visible:ring-[3px] focus-visible:outline-none",
+                  "flex items-center gap-3 rounded-xl border bg-card p-3 transition-all hover:shadow-sm focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
                   c.id === lastChangedId && "border-accent bg-accent/10",
                 )}
               >
@@ -82,7 +82,7 @@ export function LiveLeaderboard({
                     </p>
                     <p className="shrink-0 text-sm font-bold tabular-nums">
                       {formatNumber(c.vote_count)}
-                      <span className="text-muted-foreground ml-1 font-normal">({pct}%)</span>
+                      <span className="ml-1 font-normal text-muted-foreground">({pct}%)</span>
                     </p>
                   </div>
                   <Progress

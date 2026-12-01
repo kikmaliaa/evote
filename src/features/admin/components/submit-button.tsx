@@ -1,0 +1,37 @@
+"use client";
+
+import { useFormStatus } from "react-dom";
+import { Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export function SubmitButton({ children, ...props }: React.ComponentProps<typeof Button>) {
+  const { pending } = useFormStatus();
+  return (
+    <Button type="submit" disabled={pending} {...props}>
+      {pending && <Loader2 className="animate-spin" aria-hidden />}
+      {children}
+    </Button>
+  );
+}
+
+/** Tombol submit dengan konfirmasi browser (untuk aksi destruktif / penting). */
+export function ConfirmSubmitButton({
+  confirm,
+  children,
+  ...props
+}: React.ComponentProps<typeof Button> & { confirm: string }) {
+  const { pending } = useFormStatus();
+  return (
+    <Button
+      type="submit"
+      disabled={pending}
+      onClick={(e) => {
+        if (!window.confirm(confirm)) e.preventDefault();
+      }}
+      {...props}
+    >
+      {pending && <Loader2 className="animate-spin" aria-hidden />}
+      {children}
+    </Button>
+  );
+}

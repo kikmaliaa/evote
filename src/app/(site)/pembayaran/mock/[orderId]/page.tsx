@@ -34,7 +34,7 @@ export default async function MockGatewayPage({ params }: { params: Promise<{ or
       </Alert>
 
       <div className="space-y-1 text-center">
-        <p className="text-muted-foreground text-sm">Total pembayaran</p>
+        <p className="text-sm text-muted-foreground">Total pembayaran</p>
         <p className="text-4xl font-extrabold tabular-nums">{formatRupiah(order.total)}</p>
       </div>
 
@@ -43,7 +43,7 @@ export default async function MockGatewayPage({ params }: { params: Promise<{ or
           <Button
             type="submit"
             size="lg"
-            className="bg-success text-success-foreground hover:bg-success/90 w-full"
+            className="w-full bg-success text-success-foreground hover:bg-success/90"
           >
             <CheckCircle2 aria-hidden /> Bayar Sukses
           </Button>

@@ -19,7 +19,7 @@ export function UserMenu({ user }: { user: CurrentUser }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className="focus-visible:ring-ring/50 rounded-full focus-visible:ring-[3px] focus-visible:outline-none"
+        className="rounded-full focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
         aria-label="Menu akun"
       >
         <Avatar>
@@ -30,7 +30,7 @@ export function UserMenu({ user }: { user: CurrentUser }) {
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>
           <p className="truncate">{user.name}</p>
-          <p className="text-muted-foreground truncate text-xs font-normal">{user.email}</p>
+          <p className="truncate text-xs font-normal text-muted-foreground">{user.email}</p>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>

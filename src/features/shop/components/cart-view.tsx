@@ -77,14 +77,14 @@ export function CartView({
     <div className="grid gap-6 lg:grid-cols-3">
       <ul className="space-y-3 lg:col-span-2" aria-label="Isi keranjang">
         {staleCount > 0 && (
-          <li className="text-muted-foreground text-sm">
+          <li className="text-sm text-muted-foreground">
             {staleCount} item tidak lagi tersedia dan diabaikan.
           </li>
         )}
         {rows.map(({ product: p, qty, productId }) => (
           <li
             key={productId}
-            className="bg-card flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center"
+            className="flex flex-col gap-3 rounded-xl border bg-card p-4 sm:flex-row sm:items-center"
           >
             <div className="min-w-0 flex-1 space-y-1">
               <div className="flex items-center gap-2">
@@ -93,9 +93,9 @@ export function CartView({
                 </Badge>
                 <h3 className="truncate font-semibold">{p.name}</h3>
               </div>
-              <p className="text-muted-foreground text-sm">
+              <p className="text-sm text-muted-foreground">
                 {formatRupiah(p.price)} ·{" "}
-                <span className="text-primary font-medium">+{formatNumber(p.bonus_votes)} vote</span> / item
+                <span className="font-medium text-primary">+{formatNumber(p.bonus_votes)} vote</span> / item
               </p>
             </div>
             <div className="flex items-center justify-between gap-4 sm:justify-end">
@@ -146,7 +146,7 @@ export function CartView({
         ))}
       </ul>
 
-      <aside className="bg-card h-fit space-y-4 rounded-xl border p-5 lg:sticky lg:top-20">
+      <aside className="h-fit space-y-4 rounded-xl border bg-card p-5 lg:sticky lg:top-20">
         <h2 className="font-bold">Ringkasan</h2>
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between">
@@ -154,10 +154,10 @@ export function CartView({
             <dd className="tabular-nums">{rows.reduce((s, r) => s + r.qty, 0)}</dd>
           </div>
           <div className="flex justify-between">
-            <dt className="text-muted-foreground flex items-center gap-1">
+            <dt className="flex items-center gap-1 text-muted-foreground">
               <Gift className="size-4" aria-hidden /> Vote yang didapat
             </dt>
-            <dd className="text-primary font-semibold tabular-nums">+{formatNumber(votes)} vote</dd>
+            <dd className="font-semibold text-primary tabular-nums">+{formatNumber(votes)} vote</dd>
           </div>
           <Separator />
           <div className="flex justify-between text-base">
@@ -169,8 +169,8 @@ export function CartView({
           {pending && <Loader2 className="animate-spin" aria-hidden />}
           {!canBuy ? "Periode voting ditutup" : isLoggedIn ? "Checkout & Bayar" : "Masuk untuk checkout"}
         </Button>
-        <p className="text-muted-foreground flex items-start gap-2 text-xs">
-          <ShieldCheck className="text-success size-4 shrink-0" aria-hidden />
+        <p className="flex items-start gap-2 text-xs text-muted-foreground">
+          <ShieldCheck className="size-4 shrink-0 text-success" aria-hidden />
           Harga dihitung ulang di server. Vote masuk ke wallet setelah pembayaran terverifikasi.
         </p>
       </aside>

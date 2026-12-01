@@ -21,12 +21,12 @@ export function EmptyState({
         className,
       )}
     >
-      <span className="bg-secondary text-secondary-foreground grid size-12 place-items-center rounded-full">
+      <span className="grid size-12 place-items-center rounded-full bg-secondary text-secondary-foreground">
         <Icon className="size-6" aria-hidden />
       </span>
       <div className="space-y-1">
         <h2 className="font-semibold">{title}</h2>
-        {description && <p className="text-muted-foreground max-w-sm text-sm">{description}</p>}
+        {description && <p className="max-w-sm text-sm text-muted-foreground">{description}</p>}
       </div>
       {action}
     </div>

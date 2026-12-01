@@ -39,7 +39,7 @@ function Field({
         {...props}
       />
       {error && (
-        <p id={`${id}-error`} className="text-destructive text-sm">
+        <p id={`${id}-error`} className="text-sm text-destructive">
           {error}
         </p>
       )}
@@ -99,7 +99,7 @@ export function AuthForm({
         </Button>
       </form>
 
-      <div className="text-muted-foreground flex items-center gap-3 text-xs">
+      <div className="flex items-center gap-3 text-xs text-muted-foreground">
         <Separator className="flex-1" /> atau dengan email <Separator className="flex-1" />
       </div>
 
@@ -133,9 +133,9 @@ export function AuthForm({
         <SubmitButton>{isLogin ? "Masuk" : "Daftar"}</SubmitButton>
       </form>
 
-      <p className="text-muted-foreground text-center text-sm">
+      <p className="text-center text-sm text-muted-foreground">
         {isLogin ? "Belum punya akun?" : "Sudah punya akun?"}{" "}
-        <Link href={otherHref} className="text-primary font-semibold hover:underline">
+        <Link href={otherHref} className="font-semibold text-primary hover:underline">
           {isLogin ? "Daftar gratis" : "Masuk"}
         </Link>
       </p>

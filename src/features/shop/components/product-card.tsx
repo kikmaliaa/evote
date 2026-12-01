@@ -25,18 +25,18 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        "bg-card relative flex flex-col overflow-hidden rounded-xl border shadow-sm",
-        bestValue && "border-accent ring-accent ring-2",
+        "relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-sm",
+        bestValue && "border-accent ring-2 ring-accent",
       )}
     >
       {bestValue && (
-        <span className="bg-accent text-accent-foreground absolute top-3 right-3 z-10 rounded-full px-3 py-1 text-xs font-bold shadow">
+        <span className="absolute top-3 right-3 z-10 rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground shadow">
           ⭐ Paling Hemat
         </span>
       )}
 
       {!isBallot && (
-        <div className="from-primary relative aspect-[16/9] bg-gradient-to-br to-[oklch(0.4_0.2_300)]">
+        <div className="relative aspect-[16/9] bg-gradient-to-br from-primary to-[oklch(0.4_0.2_300)]">
           {product.image_url ? (
             <Image
               src={product.image_url}
@@ -57,12 +57,12 @@ export function ProductCard({
       <div className="flex flex-1 flex-col gap-4 p-5">
         <div className="space-y-1.5">
           {isBallot && (
-            <span className="bg-primary/10 text-primary mb-2 grid size-11 place-items-center rounded-xl">
+            <span className="mb-2 grid size-11 place-items-center rounded-xl bg-primary/10 text-primary">
               <Icon className="size-5" aria-hidden />
             </span>
           )}
           <h3 className="text-lg leading-tight font-bold">{product.name}</h3>
-          {product.description && <p className="text-muted-foreground text-sm">{product.description}</p>}
+          {product.description && <p className="text-sm text-muted-foreground">{product.description}</p>}
         </div>
 
         {/* Label bonus vote dibuat menonjol: ini nilai utama bagi voter */}
@@ -85,7 +85,7 @@ export function ProductCard({
           <div>
             <p className="text-2xl font-extrabold tabular-nums">{formatRupiah(product.price)}</p>
             {isBallot && (
-              <p className="text-muted-foreground text-xs">
+              <p className="text-xs text-muted-foreground">
                 {formatRupiah(Math.round(pricePerVote(product)))} / vote
               </p>
             )}

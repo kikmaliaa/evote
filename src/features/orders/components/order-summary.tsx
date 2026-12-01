@@ -8,10 +8,10 @@ import { ORDER_STATUS } from "../utils";
 export function OrderSummary({ order, items }: { order: Order; items: OrderItem[] }) {
   const s = ORDER_STATUS[order.status];
   return (
-    <section className="bg-card space-y-4 rounded-xl border p-5" aria-label="Rincian pesanan">
+    <section className="space-y-4 rounded-xl border bg-card p-5" aria-label="Rincian pesanan">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <p className="text-muted-foreground text-xs">No. pesanan</p>
+          <p className="text-xs text-muted-foreground">No. pesanan</p>
           <p className="font-mono font-semibold">{order.code}</p>
         </div>
         <Badge variant={s.variant}>{s.label}</Badge>
@@ -21,7 +21,7 @@ export function OrderSummary({ order, items }: { order: Order; items: OrderItem[
           <li key={i.id} className="flex justify-between gap-3">
             <span>
               {i.product_name} <span className="text-muted-foreground">× {i.qty}</span>
-              <span className="text-primary block text-xs">+{formatNumber(i.votes_granted)} vote</span>
+              <span className="block text-xs text-primary">+{formatNumber(i.votes_granted)} vote</span>
             </span>
             <span className="tabular-nums">{formatRupiah(i.unit_price * i.qty)}</span>
           </li>
@@ -31,24 +31,24 @@ export function OrderSummary({ order, items }: { order: Order; items: OrderItem[
       <dl className="space-y-1 text-sm">
         <div className="flex justify-between">
           <dt className="text-muted-foreground">Total vote</dt>
-          <dd className="text-primary font-semibold">+{formatNumber(order.total_votes)} vote</dd>
+          <dd className="font-semibold text-primary">+{formatNumber(order.total_votes)} vote</dd>
         </div>
         <div className="flex justify-between text-base">
           <dt className="font-semibold">Total</dt>
           <dd className="font-extrabold tabular-nums">{formatRupiah(order.total)}</dd>
         </div>
-        <div className="text-muted-foreground flex justify-between text-xs">
+        <div className="flex justify-between text-xs text-muted-foreground">
           <dt>Dibuat</dt>
           <dd>{formatDateTime(order.created_at)}</dd>
         </div>
         {order.paid_at && (
-          <div className="text-muted-foreground flex justify-between text-xs">
+          <div className="flex justify-between text-xs text-muted-foreground">
             <dt>Dibayar</dt>
             <dd>{formatDateTime(order.paid_at)}</dd>
           </div>
         )}
         {order.payment_ref && (
-          <div className="text-muted-foreground flex justify-between text-xs">
+          <div className="flex justify-between text-xs text-muted-foreground">
             <dt>Ref. pembayaran</dt>
             <dd className="font-mono">{order.payment_ref}</dd>
           </div>

@@ -50,7 +50,7 @@ export function CandidateExplorer({ eventId, initial }: { eventId: string; initi
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
         <div className="relative flex-1">
           <Search
-            className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden
           />
           <Input
@@ -71,7 +71,7 @@ export function CandidateExplorer({ eventId, initial }: { eventId: string; initi
                 onClick={() => setCategory(c)}
                 aria-pressed={category === c}
                 className={cn(
-                  "focus-visible:ring-ring/50 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:ring-[3px] focus-visible:outline-none",
+                  "rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
                   category === c ? "border-primary bg-primary text-primary-foreground" : "hover:bg-secondary",
                 )}
               >
@@ -86,7 +86,7 @@ export function CandidateExplorer({ eventId, initial }: { eventId: string; initi
             id="sort"
             value={sort}
             onChange={(e) => setSort(e.target.value as Sort)}
-            className="bg-background focus-visible:ring-ring/50 h-9 rounded-md border px-2 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
+            className="h-9 rounded-md border bg-background px-2 text-sm focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
           >
             <option value="number">Nomor urut</option>
             <option value="votes">Vote terbanyak</option>
@@ -94,7 +94,7 @@ export function CandidateExplorer({ eventId, initial }: { eventId: string; initi
         </div>
       </div>
 
-      <p className="text-muted-foreground text-sm" aria-live="polite">
+      <p className="text-sm text-muted-foreground" aria-live="polite">
         Menampilkan {visible.length} dari {candidates.length} kandidat
       </p>
 

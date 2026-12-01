@@ -112,6 +112,6 @@
   }
   /* Focus state yang jelas untuk navigasi keyboard */
   :focus-visible {
-    @apply outline-ring outline-2 outline-offset-2;
+    @apply outline-2 outline-offset-2 outline-ring;
   }
 }

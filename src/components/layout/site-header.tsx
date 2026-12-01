@@ -15,10 +15,10 @@ export async function SiteHeader() {
   const balance = user && event ? await getWalletBalance(event.id, user.id) : 0;
 
   return (
-    <header className="bg-background/90 sticky top-0 z-40 border-b backdrop-blur">
+    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
         <Link href="/" className="flex items-center gap-2 font-bold">
-          <span className="bg-primary text-primary-foreground grid size-9 place-items-center rounded-lg">
+          <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground">
             <Vote className="size-5" aria-hidden />
           </span>
           <span className="hidden sm:inline">E-Vote</span>
@@ -33,10 +33,10 @@ export async function SiteHeader() {
             <>
               <Link
                 href="/wallet"
-                className="bg-secondary text-secondary-foreground hover:bg-secondary/70 flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors"
+                className="flex items-center gap-1.5 rounded-full border bg-secondary px-3 py-1.5 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-secondary/70"
                 aria-label={`Saldo vote: ${balance}`}
               >
-                <Ticket className="text-primary size-4" aria-hidden />
+                <Ticket className="size-4 text-primary" aria-hidden />
                 {formatNumber(balance)} <span className="hidden font-normal sm:inline">vote</span>
               </Link>
               <UserMenu user={user} />

@@ -10,7 +10,7 @@ export function LiveIndicator({ status, className }: { status: LiveStatus; class
     >
       <span className="relative flex size-2.5">
         {status === "live" && (
-          <span className="bg-success absolute inline-flex size-full animate-ping rounded-full opacity-75" />
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
         )}
         <span
           className={cn(
