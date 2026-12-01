@@ -13,6 +13,7 @@ export function CandidatePhoto({
   priority,
   className,
   initialsClassName = "text-3xl",
+  framed = false,
 }: {
   src: string | null;
   name: string;
@@ -20,10 +21,18 @@ export function CandidatePhoto({
   priority?: boolean;
   className?: string;
   initialsClassName?: string;
+  /** Bingkai garis emas di dalam foto + latar kawung (kartu kandidat) */
+  framed?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   return (
-    <div className={cn("relative overflow-hidden bg-gradient-to-br from-primary/20 to-accent/30", className)}>
+    <div
+      className={cn(
+        "relative overflow-hidden",
+        framed ? "frame-emas bg-kawung" : "bg-gradient-to-br from-marun/20 to-emas/30",
+        className,
+      )}
+    >
       {src && !failed ? (
         <Image
           src={src}
@@ -36,7 +45,11 @@ export function CandidatePhoto({
         />
       ) : (
         <span
-          className={cn("absolute inset-0 grid place-items-center font-bold text-primary", initialsClassName)}
+          className={cn(
+            "absolute inset-0 grid place-items-center font-serif font-bold",
+            framed ? "text-emas" : "text-marun",
+            initialsClassName,
+          )}
           aria-label={name}
         >
           {initials(name)}

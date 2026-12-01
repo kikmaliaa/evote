@@ -6,7 +6,7 @@ import { AdminNav } from "@/features/admin/components/admin-nav";
 import { FlashToast } from "@/features/admin/components/flash-toast";
 
 export const metadata: Metadata = {
-  title: { default: "Admin", template: "%s · Admin E-Vote" },
+  title: { default: "Admin", template: "%s · Admin SuaraNusa" },
   robots: { index: false },
 };
 export const dynamic = "force-dynamic";

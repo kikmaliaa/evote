@@ -18,9 +18,9 @@ export default async function Page({
   return (
     <div className="space-y-6">
       <div className="space-y-1 text-center">
-        <h1 className="text-2xl font-bold">Masuk</h1>
+        <h1 className="text-2xl font-bold text-marun dark:text-emas">Masuk</h1>
         <p className="text-sm text-muted-foreground">
-          Masuk untuk membeli vote dan mendukung finalis favoritmu.
+          Masuk untuk membeli suara dan mendukung delegasi budaya favoritmu.
         </p>
       </div>
       <AuthForm mode="login" next={next} oauthError={!!error} />

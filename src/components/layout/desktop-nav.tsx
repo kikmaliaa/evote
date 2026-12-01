@@ -15,8 +15,8 @@ export function DesktopNav() {
           href={href}
           aria-current={isActive(pathname, href) ? "page" : undefined}
           className={cn(
-            "rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
-            isActive(pathname, href) && "bg-secondary text-secondary-foreground",
+            "rounded-full px-3 py-2 text-sm font-medium text-krem/80 transition-colors hover:text-emas",
+            isActive(pathname, href) && "bg-white/10 text-emas",
           )}
         >
           {label}

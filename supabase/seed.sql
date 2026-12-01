@@ -46,14 +46,13 @@ update public.profiles set role = 'admin' where id = 'a0000000-0000-4000-8000-00
 insert into public.events (id, slug, name, tagline, description, banner_url, location, start_at, end_at, status)
 values (
   'e0000000-0000-4000-8000-000000000001',
-  'nusantara-youth-awards-2026',
-  'Nusantara Youth Awards 2026',
-  'Dukung talenta muda favoritmu menuju panggung final!',
-  'Nusantara Youth Awards adalah ajang pencarian bakat muda di bidang seni pertunjukan. '
-  || 'Enam finalis terbaik dari seluruh Indonesia bersaing memperebutkan gelar Juara Favorit. '
-  || 'Suara diperoleh dari pembelian tiket grand final atau paket ballot — setiap rupiah ikut mendukung '
-  || 'program beasiswa seni bagi peserta.',
-  'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1600&q=80',
+  'nusantara-youth-awards-2026',  -- slug dipertahankan (dipakai env NEXT_PUBLIC_EVENT_SLUG)
+  'National Youth Culture Festival 2026',
+  'Satu suara untuk Nusantara. Dukung delegasi budaya favoritmu dari Sabang sampai Merauke.',
+  'National Youth Culture Festival adalah festival budaya pemuda Indonesia. Delegasi budaya terbaik '
+  || 'dari seluruh Nusantara bersaing memperebutkan gelar Delegasi Favorit. Suara diperoleh dari pembelian '
+  || 'tiket, merchandise, atau paket ballot, dan setiap pembelian ikut melestarikan budaya Indonesia.',
+  null,
   'Balai Sarbini, Jakarta',
   '2026-11-25 00:00:00+07',
   '2026-12-31 23:59:59+07',
@@ -79,24 +78,30 @@ insert into public.candidates (event_id, slug, number, name, origin, category, p
 on conflict (event_id, slug) do nothing;
 
 -- ---------------------------------------------------------------------------
--- 2 Produk + 3 Paket Ballot
+-- 4 Produk (tiket & merchandise, bonus suara) + 4 Paket Ballot
 -- ---------------------------------------------------------------------------
 insert into public.products (id, event_id, type, name, description, price, bonus_votes, stock, sort_order) values
   ('b0000000-0000-4000-8000-000000000001', 'e0000000-0000-4000-8000-000000000001', 'product',
-   'Tiket Grand Final — Reguler', 'Akses tribun reguler malam Grand Final. Bonus 5 vote.', 50000, 5, 500, 1),
+   'Tiket Nusa', 'Tiket reguler festival.', 50000, 5, 500, 1),
   ('b0000000-0000-4000-8000-000000000002', 'e0000000-0000-4000-8000-000000000001', 'product',
-   'Tiket Grand Final — VIP', 'Kursi VIP baris depan + merchandise eksklusif. Bonus 20 vote.', 150000, 20, 100, 2),
+   'Tiket Mahkota', 'VIP, kursi depan & goodie bag.', 150000, 20, 100, 2),
+  ('b0000000-0000-4000-8000-000000000003', 'e0000000-0000-4000-8000-000000000001', 'product',
+   'Tote Bag Batik Kawung', 'Merchandise resmi festival.', 75000, 8, 200, 3),
+  ('b0000000-0000-4000-8000-000000000004', 'e0000000-0000-4000-8000-000000000001', 'product',
+   'Gelang Tenun Ikat', 'Kerajinan tangan NTT.', 35000, 3, 300, 4),
   ('b0000000-0000-4000-8000-000000000011', 'e0000000-0000-4000-8000-000000000001', 'ballot',
-   'Ballot Satuan', '1 vote untuk dukungan cepat.', 2000, 1, null, 1),
+   'Paket Angklung', 'Dukungan cepat.', 2000, 1, null, 1),
   ('b0000000-0000-4000-8000-000000000012', 'e0000000-0000-4000-8000-000000000001', 'ballot',
-   'Paket 10 Vote', 'Hemat 25% dibanding beli satuan.', 15000, 10, null, 2),
+   'Paket Kolintang', 'Untuk pendukung setia.', 15000, 10, null, 2),
   ('b0000000-0000-4000-8000-000000000013', 'e0000000-0000-4000-8000-000000000001', 'ballot',
-   'Paket 50 Vote', 'Hemat 40% — pilihan para pendukung setia.', 60000, 50, null, 3)
+   'Paket Sasando', 'Pilihan favorit para pendukung.', 60000, 50, null, 3),
+  ('b0000000-0000-4000-8000-000000000014', 'e0000000-0000-4000-8000-000000000001', 'ballot',
+   'Paket Gamelan', 'Dukungan maksimal untuk delegasi.', 100000, 100, null, 4)
 on conflict (id) do nothing;
 
 -- ---------------------------------------------------------------------------
 -- Saldo awal user demo: lewat order PAID sungguhan (bukan insert saldo langsung)
--- 1x Tiket Reguler (5 vote) + 2x Paket 10 Vote (20 vote) = 25 vote, Rp80.000
+-- 1x Tiket Nusa (5 suara) + 2x Paket Kolintang (20 suara) = 25 suara, Rp80.000
 -- ---------------------------------------------------------------------------
 do $$
 declare
@@ -108,8 +113,8 @@ begin
             'e0000000-0000-4000-8000-000000000001', 80000, 25, 'mock');
 
     insert into public.order_items (order_id, product_id, product_name, product_type, unit_price, qty, votes_granted) values
-      (v_order_id, 'b0000000-0000-4000-8000-000000000001', 'Tiket Grand Final — Reguler', 'product', 50000, 1, 5),
-      (v_order_id, 'b0000000-0000-4000-8000-000000000012', 'Paket 10 Vote',               'ballot',  15000, 2, 20);
+      (v_order_id, 'b0000000-0000-4000-8000-000000000001', 'Tiket Nusa',      'product', 50000, 1, 5),
+      (v_order_id, 'b0000000-0000-4000-8000-000000000012', 'Paket Kolintang', 'ballot',  15000, 2, 20);
 
     perform public.mark_order_paid(v_order_id, 'SEED-PAYMENT');
   end if;

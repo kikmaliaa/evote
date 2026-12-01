@@ -18,7 +18,7 @@ export default async function Page({
   return (
     <div className="space-y-6">
       <div className="space-y-1 text-center">
-        <h1 className="text-2xl font-bold">Buat akun</h1>
+        <h1 className="text-2xl font-bold text-marun dark:text-emas">Buat akun</h1>
         <p className="text-sm text-muted-foreground">
           Daftar gratis. Hak suara didapat dari pembelian tiket atau paket ballot.
         </p>

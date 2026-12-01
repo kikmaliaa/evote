@@ -8,7 +8,7 @@ import { CandidateExplorer } from "@/features/candidates/components/candidate-ex
 
 export const metadata: Metadata = {
   title: "Kandidat",
-  description: "Kenali para finalis dan dukung favoritmu.",
+  description: "Kenali para delegasi budaya dan dukung favoritmu.",
 };
 export const dynamic = "force-dynamic";
 
@@ -19,8 +19,8 @@ export default async function CandidatesPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
       <PageHeader
-        title="Para Finalis"
-        description={event ? `Dukung finalis favoritmu di ${event.name}.` : undefined}
+        title="Delegasi Budaya"
+        description={event ? `Dukung delegasi budaya favoritmu di ${event.name}.` : undefined}
       />
       {!event ? (
         <EmptyState icon={CalendarX} title="Belum ada event aktif" />
@@ -28,7 +28,7 @@ export default async function CandidatesPage() {
         <EmptyState
           icon={Users}
           title="Belum ada kandidat"
-          description="Daftar finalis akan diumumkan segera."
+          description="Daftar delegasi akan diumumkan segera."
         />
       ) : (
         <CandidateExplorer eventId={event.id} initial={candidates} />

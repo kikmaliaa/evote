@@ -17,7 +17,7 @@ export function ShopTabs({ products, ballots }: { products: React.ReactNode; bal
           <Package aria-hidden /> Paket Ballot
         </TabsTrigger>
         <TabsTrigger value="produk">
-          <Ticket aria-hidden /> Tiket & Produk
+          <Ticket aria-hidden /> Tiket & Merchandise
         </TabsTrigger>
       </TabsList>
       <TabsContent value="ballot">{ballots}</TabsContent>

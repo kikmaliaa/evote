@@ -5,73 +5,93 @@
 @custom-variant dark (&:is(.dark *));
 
 /* =============================================================================
-   Design tokens
-   - Warna semantik (bukan "blue-500") supaya komponen konsisten & dark mode gratis.
-   - Format variabel mengikuti konvensi shadcn/ui.
+   Design tokens: SuaraNusa (tema budaya tradisional Indonesia)
+   1. Palet brand  -> --color-marun, --color-emas, ... (dipakai: bg-marun, text-emas-tua)
+   2. Token semantik (konvensi shadcn/ui) dipetakan ke palet brand, sehingga semua
+      komponen (tombol, kartu, badge, admin) ikut bertema tanpa diubah satu per satu.
    ============================================================================= */
 :root {
-  --radius: 0.75rem;
+  --radius: 1rem;
 
-  --background: oklch(0.99 0.004 286);
-  --foreground: oklch(0.21 0.03 278);
-  --card: oklch(1 0 0);
-  --card-foreground: var(--foreground);
-  --popover: oklch(1 0 0);
-  --popover-foreground: var(--foreground);
+  /* Palet brand */
+  --marun: #7a1f1f;
+  --marun-tua: #4a1010;
+  --emas: #d4a62a;
+  --emas-tua: #b8860b;
+  --krem: #f5ebdd;
+  --cokelat: #5a3a22;
+  --hijau: #2f5d50;
 
-  /* Brand: indigo-violet (primary) + amber "trofi" (accent) */
-  --primary: oklch(0.51 0.23 277);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.96 0.015 280);
-  --secondary-foreground: oklch(0.3 0.08 278);
-  --accent: oklch(0.83 0.16 80);
-  --accent-foreground: oklch(0.28 0.06 60);
-  --muted: oklch(0.965 0.008 280);
-  --muted-foreground: oklch(0.5 0.03 278);
+  /* Semantik: mode terang */
+  --background: var(--krem);
+  --foreground: var(--cokelat);
+  --card: #ffffff;
+  --card-foreground: var(--cokelat);
+  --popover: #ffffff;
+  --popover-foreground: var(--cokelat);
 
-  --success: oklch(0.62 0.16 152);
-  --success-foreground: oklch(0.99 0 0);
-  --warning: oklch(0.78 0.16 75);
-  --warning-foreground: oklch(0.28 0.06 60);
-  --destructive: oklch(0.58 0.22 27);
-  --destructive-foreground: oklch(0.99 0 0);
+  --primary: var(--marun);
+  --primary-foreground: var(--krem);
+  --secondary: #efe2cc;
+  --secondary-foreground: var(--marun-tua);
+  --accent: var(--emas);
+  --accent-foreground: var(--marun-tua);
+  --muted: #efe2cc;
+  --muted-foreground: #7a5a40; /* kontras 4.9:1 di atas krem */
 
-  --border: oklch(0.91 0.012 280);
-  --input: oklch(0.91 0.012 280);
-  --ring: oklch(0.51 0.23 277);
+  --success: var(--hijau);
+  --success-foreground: var(--krem);
+  --warning: var(--emas);
+  --warning-foreground: var(--marun-tua);
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+
+  --border: #e8d9bf;
+  --input: #dcc7a3;
+  --ring: var(--emas-tua);
 }
 
 .dark {
-  --background: oklch(0.17 0.025 278);
-  --foreground: oklch(0.96 0.01 280);
-  --card: oklch(0.22 0.03 278);
-  --card-foreground: var(--foreground);
-  --popover: oklch(0.22 0.03 278);
-  --popover-foreground: var(--foreground);
+  --background: #241210;
+  --foreground: var(--krem);
+  --card: #34190f;
+  --card-foreground: var(--krem);
+  --popover: #34190f;
+  --popover-foreground: var(--krem);
 
-  --primary: oklch(0.68 0.19 277);
-  --primary-foreground: oklch(0.16 0.03 278);
-  --secondary: oklch(0.28 0.04 278);
-  --secondary-foreground: oklch(0.93 0.02 280);
-  --accent: oklch(0.83 0.15 80);
-  --accent-foreground: oklch(0.22 0.05 60);
-  --muted: oklch(0.26 0.03 278);
-  --muted-foreground: oklch(0.72 0.03 280);
+  --primary: var(--emas);
+  --primary-foreground: var(--marun-tua);
+  --secondary: #4a2418;
+  --secondary-foreground: var(--krem);
+  --accent: var(--emas);
+  --accent-foreground: var(--marun-tua);
+  --muted: #3d1f15;
+  --muted-foreground: #d7c3a5;
 
-  --success: oklch(0.7 0.15 152);
-  --success-foreground: oklch(0.16 0.03 152);
-  --warning: oklch(0.8 0.15 75);
-  --warning-foreground: oklch(0.22 0.05 60);
-  --destructive: oklch(0.65 0.2 27);
-  --destructive-foreground: oklch(0.99 0 0);
+  --success: #6fb39c;
+  --success-foreground: #12261f;
+  --warning: var(--emas);
+  --warning-foreground: var(--marun-tua);
+  --destructive: #f97066;
+  --destructive-foreground: #2a0a07;
 
-  --border: oklch(0.32 0.03 278);
-  --input: oklch(0.32 0.03 278);
-  --ring: oklch(0.68 0.19 277);
+  --border: #5a3324;
+  --input: #6b3d2b;
+  --ring: var(--emas);
 }
 
 @theme inline {
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cinzel), Georgia, serif;
+
+  /* Palet brand sebagai utility Tailwind */
+  --color-marun: var(--marun);
+  --color-marun-tua: var(--marun-tua);
+  --color-emas: var(--emas);
+  --color-emas-tua: var(--emas-tua);
+  --color-krem: var(--krem);
+  --color-cokelat: var(--cokelat);
+  --color-hijau: var(--hijau);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -97,10 +117,54 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* =============================================================================
+   Ornamen budaya
+   ============================================================================= */
+
+/* Latar marun + pola batik kawung (repeat 48px) */
+@utility bg-kawung {
+  background-color: var(--marun);
+  background-image: url("/pattern-kawung.svg");
+  background-size: 48px 48px;
+  background-repeat: repeat;
+}
+
+/* Border segitiga tumpal emas (pakai di atas; tambah .tumpal-flip untuk bawah) */
+@utility tumpal {
+  height: 22px;
+  background:
+    linear-gradient(135deg, var(--emas) 25%, transparent 25%) -11px 0 / 22px 22px,
+    linear-gradient(225deg, var(--emas) 25%, transparent 25%) -11px 0 / 22px 22px,
+    var(--marun-tua);
+}
+@utility tumpal-flip {
+  transform: scaleY(-1);
+}
+
+/* Bingkai garis emas di dalam elemen (mis. foto kandidat) */
+@utility frame-emas {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 2px solid color-mix(in oklab, var(--emas) 75%, transparent);
+    border-radius: calc(var(--radius) - 6px);
+    pointer-events: none;
+  }
+}
+
+/* Ornamen pemisah judul ◆ ❖ ◆ */
+@utility ornamen {
+  color: var(--emas-tua);
+  letter-spacing: 0.5em;
+  font-size: 0.875rem;
 }
 
 @layer base {
@@ -108,7 +172,12 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
   }
   /* Focus state yang jelas untuk navigasi keyboard */
   :focus-visible {

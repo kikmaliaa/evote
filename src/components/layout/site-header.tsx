@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { Ticket, Vote } from "lucide-react";
+import { Ticket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getCurrentUser } from "@/features/auth/queries";
 import { getCurrentEvent } from "@/features/events/queries";
 import { getWalletBalance } from "@/features/wallet/queries";
 import { formatNumber } from "@/lib/format";
+import { BrandLogo } from "./brand-logo";
 import { DesktopNav } from "./desktop-nav";
 import { ThemeToggle } from "./theme-toggle";
 import { UserMenu } from "./user-menu";
@@ -15,13 +16,10 @@ export async function SiteHeader() {
   const balance = user && event ? await getWalletBalance(event.id, user.id) : 0;
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b-2 border-emas bg-marun-tua text-krem shadow-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
-        <Link href="/" className="flex items-center gap-2 font-bold">
-          <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground">
-            <Vote className="size-5" aria-hidden />
-          </span>
-          <span className="hidden sm:inline">E-Vote</span>
+        <Link href="/" aria-label="SuaraNusa, ke beranda" className="rounded-md">
+          <BrandLogo />
         </Link>
 
         <DesktopNav />
@@ -33,16 +31,16 @@ export async function SiteHeader() {
             <>
               <Link
                 href="/wallet"
-                className="flex items-center gap-1.5 rounded-full border bg-secondary px-3 py-1.5 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-secondary/70"
+                className="flex items-center gap-1.5 rounded-full border border-emas/50 bg-white/10 px-3 py-1.5 text-sm font-semibold text-krem transition-colors hover:bg-white/20"
                 aria-label={`Saldo vote: ${balance}`}
               >
-                <Ticket className="size-4 text-primary" aria-hidden />
+                <Ticket className="size-4 text-emas" aria-hidden />
                 {formatNumber(balance)} <span className="hidden font-normal sm:inline">vote</span>
               </Link>
               <UserMenu user={user} />
             </>
           ) : (
-            <Button asChild size="sm">
+            <Button asChild size="sm" variant="accent" className="rounded-full px-4">
               <Link href="/login">Masuk</Link>
             </Button>
           )}

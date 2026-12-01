@@ -38,11 +38,14 @@ export function Countdown({ endAt, className }: { endAt: string; className?: str
   return (
     <div className={cn("flex gap-2", className)} role="timer" aria-live="off" aria-label="Sisa waktu voting">
       {units.map((u) => (
-        <div key={u.label} className="min-w-16 rounded-lg bg-black/30 px-3 py-2 text-center backdrop-blur">
-          <div className="text-2xl font-bold tabular-nums">
+        <div
+          key={u.label}
+          className="min-w-[68px] rounded-[10px] border border-emas bg-marun-tua/75 px-3 py-2.5 text-center sm:min-w-[76px] sm:px-4"
+        >
+          <div className="font-serif text-2xl font-bold text-emas tabular-nums sm:text-[28px]">
             {u.value === undefined ? "--" : String(u.value).padStart(2, "0")}
           </div>
-          <div className="text-[11px] tracking-wide uppercase opacity-80">{u.label}</div>
+          <div className="text-[11px] tracking-[0.15em] uppercase opacity-90">{u.label}</div>
         </div>
       ))}
     </div>

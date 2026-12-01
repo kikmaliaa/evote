@@ -135,7 +135,11 @@ export function WalletTabs({
 
       <TabsContent value="vote">
         {votes.length === 0 ? (
-          <EmptyState icon={Vote} title="Belum ada vote" description="Dukung finalis favoritmu sekarang." />
+          <EmptyState
+            icon={Vote}
+            title="Belum ada vote"
+            description="Dukung delegasi budaya favoritmu sekarang."
+          />
         ) : (
           <ul className="divide-y rounded-xl border bg-card">
             {votes.map((v) => (

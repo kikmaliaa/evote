@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { Gift, Package, Ticket } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { formatNumber, formatRupiah } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types";
 import { pricePerVote } from "../utils";
 import { AddToCartButtons } from "./add-to-cart-button";
+import { productIcon } from "./product-icon";
 
 export function ProductCard({
   product,
@@ -20,78 +20,69 @@ export function ProductCard({
 }) {
   const isBallot = product.type === "ballot";
   const soldOut = product.stock !== null && product.stock <= 0;
-  const Icon = isBallot ? Package : Ticket;
 
   return (
     <article
       className={cn(
-        "relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-sm",
-        bestValue && "border-accent ring-2 ring-accent",
+        "relative flex flex-col rounded-2xl border-2 border-transparent bg-card p-5 text-center shadow-[0_6px_18px_rgba(90,58,34,0.08)]",
+        bestValue && "border-emas",
       )}
     >
       {bestValue && (
-        <span className="absolute top-3 right-3 z-10 rounded-full bg-accent px-3 py-1 text-xs font-bold text-accent-foreground shadow">
-          ⭐ Paling Hemat
+        <span className="absolute -top-3 left-1/2 z-10 -translate-x-1/2 rounded-full bg-emas px-3 py-1 text-[11px] font-bold tracking-wider whitespace-nowrap text-marun-tua uppercase shadow">
+          Paling Hemat
         </span>
       )}
 
-      {!isBallot && (
-        <div className="relative aspect-[16/9] bg-gradient-to-br from-primary to-[oklch(0.4_0.2_300)]">
-          {product.image_url ? (
-            <Image
-              src={product.image_url}
-              alt=""
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-            />
-          ) : (
-            <Icon
-              className="absolute top-1/2 left-1/2 size-14 -translate-x-1/2 -translate-y-1/2 text-white/80"
-              aria-hidden
-            />
-          )}
+      {product.image_url ? (
+        <div className="frame-emas relative mx-auto mb-3 aspect-[16/9] w-full overflow-hidden rounded-xl">
+          <Image
+            src={product.image_url}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="object-cover"
+          />
         </div>
+      ) : (
+        <span className="mb-1 text-[38px] leading-none" aria-hidden>
+          {productIcon(product.name, product.type)}
+        </span>
       )}
 
-      <div className="flex flex-1 flex-col gap-4 p-5">
-        <div className="space-y-1.5">
-          {isBallot && (
-            <span className="mb-2 grid size-11 place-items-center rounded-xl bg-primary/10 text-primary">
-              <Icon className="size-5" aria-hidden />
-            </span>
-          )}
-          <h3 className="text-lg leading-tight font-bold">{product.name}</h3>
-          {product.description && <p className="text-sm text-muted-foreground">{product.description}</p>}
-        </div>
+      <h3 className="mt-2 text-lg leading-tight font-semibold text-marun dark:text-emas">{product.name}</h3>
+      <p className="mt-2 text-[22px] font-semibold text-cokelat tabular-nums dark:text-krem">
+        {formatRupiah(product.price)}
+      </p>
 
-        {/* Label bonus vote dibuat menonjol: ini nilai utama bagi voter */}
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant={isBallot ? "default" : "accent"} className="px-3 py-1 text-sm">
-            <Gift aria-hidden /> {isBallot ? "" : "Bonus "}
-            {formatNumber(product.bonus_votes)} vote
+      {/* Jumlah suara dibuat menonjol: ini nilai utama bagi voter */}
+      <p className="mt-1 text-sm">
+        {isBallot ? "" : "+ "}
+        <b className="text-marun dark:text-emas">{formatNumber(product.bonus_votes)} suara</b>
+        {isBallot && (
+          <span className="text-muted-foreground">
+            {" "}
+            · {formatRupiah(Math.round(pricePerVote(product)))}/suara
+          </span>
+        )}
+      </p>
+      {product.description && (
+        <p className="mt-1.5 text-[13px] text-muted-foreground">{product.description}</p>
+      )}
+
+      <div className="mt-3 flex min-h-6 flex-wrap justify-center gap-1.5">
+        {isBallot && savingsPct !== undefined && savingsPct > 0 && (
+          <Badge variant="success">Hemat {savingsPct}%</Badge>
+        )}
+        {!isBallot && product.stock !== null && (
+          <Badge variant={soldOut ? "destructive" : "secondary"}>
+            {soldOut ? "Habis" : `Sisa ${formatNumber(product.stock)}`}
           </Badge>
-          {isBallot && savingsPct !== undefined && savingsPct > 0 && (
-            <Badge variant="success">Hemat {savingsPct}%</Badge>
-          )}
-          {!isBallot && product.stock !== null && (
-            <Badge variant={soldOut ? "destructive" : "secondary"}>
-              {soldOut ? "Habis" : `Sisa ${formatNumber(product.stock)}`}
-            </Badge>
-          )}
-        </div>
+        )}
+      </div>
 
-        <div className="mt-auto space-y-3">
-          <div>
-            <p className="text-2xl font-extrabold tabular-nums">{formatRupiah(product.price)}</p>
-            {isBallot && (
-              <p className="text-xs text-muted-foreground">
-                {formatRupiah(Math.round(pricePerVote(product)))} / vote
-              </p>
-            )}
-          </div>
-          <AddToCartButtons productId={product.id} name={product.name} disabled={disabled || soldOut} />
-        </div>
+      <div className="mt-auto pt-4">
+        <AddToCartButtons productId={product.id} name={product.name} disabled={disabled || soldOut} />
       </div>
     </article>
   );

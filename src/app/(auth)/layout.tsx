@@ -1,18 +1,29 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Vote } from "lucide-react";
+import { BRAND } from "@/lib/brand";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-gradient-to-br from-primary/10 via-background to-accent/10 px-4 py-10">
-      <div className="w-full max-w-md space-y-6">
-        <Link href="/" className="mx-auto flex w-fit items-center gap-2 text-lg font-bold">
-          <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground">
-            <Vote className="size-5" aria-hidden />
-          </span>
-          E-Vote
-        </Link>
-        <div className="rounded-2xl border bg-card p-6 shadow-sm sm:p-8">{children}</div>
-      </div>
-    </main>
+    <div className="flex min-h-dvh flex-col">
+      <div className="tumpal" aria-hidden />
+      <main className="flex flex-1 items-center justify-center bg-kawung px-4 py-10">
+        <div className="w-full max-w-md space-y-5">
+          <div className="rounded-2xl border-2 border-emas bg-card p-6 shadow-xl sm:p-8">
+            <Link href="/" className="mx-auto mb-6 block w-fit" aria-label={`${BRAND.name}, ke beranda`}>
+              <Image
+                src="/logo.svg"
+                alt={`${BRAND.name}: National Youth Culture Vote`}
+                width={280}
+                height={70}
+                priority
+              />
+            </Link>
+            {children}
+          </div>
+          <p className="text-center font-serif text-sm font-semibold text-emas">{BRAND.tagline}</p>
+        </div>
+      </main>
+      <div className="tumpal tumpal-flip" aria-hidden />
+    </div>
   );
 }

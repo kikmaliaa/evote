@@ -13,15 +13,15 @@ import { ShopTabs } from "@/features/shop/components/shop-tabs";
 import type { Product } from "@/types";
 
 export const metadata: Metadata = {
-  title: "Beli Vote",
-  description: "Dapatkan hak suara dari paket ballot atau tiket Grand Final.",
+  title: "Toko Budaya",
+  description: "Dapatkan suara dari tiket, merchandise, atau paket ballot.",
 };
 export const dynamic = "force-dynamic";
 
 function Grid({ items, render }: { items: Product[]; render: (p: Product) => React.ReactNode }) {
   if (items.length === 0)
     return <EmptyState icon={PackageX} title="Belum ada item" description="Nantikan segera." />;
-  return <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{items.map(render)}</div>;
+  return <div className="grid gap-x-4 gap-y-7 pt-3 sm:grid-cols-2 lg:grid-cols-4">{items.map(render)}</div>;
 }
 
 export default async function ShopPage() {
@@ -43,8 +43,8 @@ export default async function ShopPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
       <PageHeader
-        title="Beli Vote"
-        description="Setiap pembelian memberi hak suara yang bisa kamu bagikan ke finalis mana pun."
+        title="Toko Budaya"
+        description="Setiap tiket, merchandise, dan ballot memberi suara untuk delegasi favoritmu, sekaligus ikut melestarikan budaya Indonesia."
       />
       {!open && (
         <Alert variant="warning">

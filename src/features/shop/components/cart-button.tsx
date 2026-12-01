@@ -9,7 +9,7 @@ export function CartButton() {
   return (
     <Link
       href="/keranjang"
-      className="relative grid size-10 place-items-center rounded-md transition-colors hover:bg-secondary focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+      className="relative grid size-10 place-items-center rounded-md text-krem transition-colors hover:bg-white/10 hover:text-emas focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
       aria-label={count > 0 ? `Keranjang, ${count} item` : "Keranjang"}
     >
       <ShoppingCart className="size-5" aria-hidden />

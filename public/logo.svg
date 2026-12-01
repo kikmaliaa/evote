@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 140" width="560" height="140">
+  <title>SuaraNusa — National Youth Culture Vote</title>
+  <g>
+    <path d="M70 8 C 98 38, 124 70, 118 100 Q 114 122, 70 126 Q 26 122, 22 100 C 16 70, 42 38, 70 8 Z" fill="#7A1F1F"/>
+    <path d="M70 20 C 92 46, 112 72, 107 98 Q 104 114, 70 117 Q 36 114, 33 98 C 28 72, 48 46, 70 20 Z" fill="none" stroke="#D4A62A" stroke-width="3"/>
+    <g fill="#D4A62A">
+      <ellipse cx="62" cy="50" rx="4.5" ry="9" transform="rotate(-45 62 50)"/>
+      <ellipse cx="78" cy="50" rx="4.5" ry="9" transform="rotate(45 78 50)"/>
+      <ellipse cx="62" cy="66" rx="4.5" ry="9" transform="rotate(45 62 66)"/>
+      <ellipse cx="78" cy="66" rx="4.5" ry="9" transform="rotate(-45 78 66)"/>
+      <circle cx="70" cy="58" r="2.5" fill="#F5EBDD"/>
+    </g>
+    <path d="M50 90 L64 103 L91 78" fill="none" stroke="#F5EBDD" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="44" y="124" width="52" height="9" rx="2" fill="#D4A62A"/>
+  </g>
+  <text x="150" y="82" font-family="'Cinzel','Playfair Display',Georgia,serif" font-size="58" font-weight="700" fill="#7A1F1F" letter-spacing="1">Suara<tspan fill="#B8860B">Nusa</tspan></text>
+  <rect x="152" y="96" width="390" height="2" fill="#D4A62A"/>
+  <text x="152" y="120" font-family="'Poppins','Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="600" fill="#5A3A22" letter-spacing="4.2">NATIONAL YOUTH CULTURE VOTE</text>
+</svg>

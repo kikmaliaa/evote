@@ -77,7 +77,8 @@ export default async function CandidateDetailPage({ params }: Props) {
           name={candidate.name}
           sizes="(min-width: 768px) 480px, 100vw"
           priority
-          className="aspect-[4/5] max-h-[45dvh] w-full rounded-2xl border shadow-sm md:max-h-none"
+          framed
+          className="aspect-[4/5] max-h-[45dvh] w-full rounded-2xl border-2 border-emas/60 shadow-md md:max-h-none"
         />
 
         <div className="flex flex-col gap-5">

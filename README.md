@@ -1,9 +1,11 @@
-# E-Vote: Nusantara Youth Awards 2026
+# SuaraNusa: National Youth Culture Festival 2026
+
+> *Satu Suara untuk Nusantara.* Tema visual budaya tradisional Indonesia (batik kawung, tumpal, gunungan).
 
 Website e-voting untuk event kompetisi. Hak suara (vote credit) **tidak gratis** dan **hanya** didapat dari:
 
-1. **Pembelian produk**, misalnya tiket Grand Final. Tiap produk memberi bonus vote (Reguler +5, VIP +20).
-2. **Pembelian ballot**, yaitu paket khusus vote (1 vote Rp2.000, 10 vote Rp15.000, 50 vote Rp60.000).
+1. **Pembelian produk** (tiket & merchandise). Tiap produk memberi bonus suara: Tiket Nusa +5, Tiket Mahkota +20, Tote Bag Batik Kawung +8, Gelang Tenun Ikat +3.
+2. **Pembelian ballot**, yaitu paket khusus suara: Angklung (1 suara, Rp2.000), Kolintang (10, Rp15.000), Sasando (50, Rp60.000), Gamelan (100, Rp100.000).
 
 Setelah pembayaran terverifikasi server, vote masuk ke wallet user. User lalu bisa membagikan vote ke finalis mana pun, dan leaderboard ter-update **real-time**.
 
@@ -53,7 +55,7 @@ Bisa juga **daftar akun baru** lewat halaman Daftar.
 | Layer      | Teknologi                                                               |
 | ---------- | ----------------------------------------------------------------------- |
 | Frontend   | Next.js 15 (App Router, Server Components, Server Actions), TypeScript strict |
-| UI         | Tailwind CSS v4 + design tokens, komponen gaya shadcn/ui (Radix UI + CVA), lucide-react, sonner |
+| UI         | Tailwind CSS v4 + design tokens tema budaya (marun/emas/krem, Cinzel + Poppins), komponen gaya shadcn/ui (Radix UI + CVA), lucide-react, sonner |
 | Backend/DB | Supabase: Postgres, Auth, Realtime, Row Level Security, RPC (PL/pgSQL)   |
 | Validasi   | zod (client dan server)                                                 |
 | Pembayaran | Interface `PaymentProvider`: **Mock gateway** (aktif) + adapter Midtrans Snap Sandbox |
@@ -140,6 +142,8 @@ supabase/
    1. `supabase/migrations/20261201000000_init.sql`
    2. `supabase/migrations/20261201000001_grants.sql`
    3. `supabase/seed.sql`
+
+   > Database lama (sebelum tema SuaraNusa)? Cukup jalankan `supabase/update-tema-suaranusa.sql`.
 2. **Atur auth.** Matikan *Authentication → Providers → Email → Confirm email* supaya user baru bisa langsung login.
 3. **Isi env.** Salin `.env.example` ke `.env.local`, lalu isi nilainya (lihat tabel di bawah).
 4. **Jalankan:**
@@ -180,14 +184,14 @@ supabase/
 ## Alur testing pembayaran (mock gateway)
 
 1. Login sebagai `user@evote.demo` (atau daftar akun baru).
-2. Buka **Beli Vote** → klik **Beli** pada *Paket 50 Vote*.
+2. Buka **Toko** → klik **Beli** pada *Paket Sasando* (50 suara).
 3. Di keranjang, klik **Checkout & Bayar**. Kamu diarahkan ke halaman **Pembayaran (Simulasi)**.
 4. Klik **Bayar Sukses**. "Gateway" mengirim notifikasi bertanda tangan HMAC, server memverifikasinya, lalu memanggil `mark_order_paid()`.
 5. Halaman status menampilkan **Pembayaran berhasil**, dan saldo di header bertambah **+50**.
 6. Klik **Vote sekarang** → pilih kandidat → **Vote** → isi jumlah → konfirmasi.
 7. Buka **Leaderboard** di tab/HP lain: angka berubah tanpa refresh.
 8. Coba **Simulasikan Gagal**: status menjadi gagal dan saldo **tidak** bertambah.
-9. Coba beli **Tiket Grand Final**: bonus vote masuk, dan **e-ticket** muncul di halaman status.
+9. Coba beli **Tiket Nusa**: bonus suara masuk, dan **e-ticket** muncul di halaman status.
 
 > Ganti ke Midtrans Sandbox: set `PAYMENT_PROVIDER=midtrans` dan `MIDTRANS_SERVER_KEY`, lalu atur *Payment Notification URL* di dashboard Midtrans ke `https://<domain>/api/payments/webhook`. Halaman lain tidak perlu diubah.
 
