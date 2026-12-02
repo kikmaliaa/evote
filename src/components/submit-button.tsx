@@ -13,7 +13,12 @@ export function SubmitButton({
   return (
     <Button type="submit" disabled={pending} aria-busy={pending} {...props}>
       {pending && <Loader2 className="animate-spin" aria-hidden />}
-      {pending && pendingText ? pendingText : children}
+      {pending && pendingText ? (
+        // truncate + min-w-0: teks panjang dipotong "…" alih-alih meluber keluar tombol
+        <span className="min-w-0 truncate">{pendingText}</span>
+      ) : (
+        children
+      )}
     </Button>
   );
 }

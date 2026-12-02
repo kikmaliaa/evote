@@ -46,7 +46,7 @@ export default async function MockGatewayPage({ params }: { params: Promise<{ or
         <form action={pay}>
           <SubmitButton
             size="lg"
-            pendingText="Memproses pembayaran…"
+            pendingText="Memproses…"
             className="w-full bg-success text-success-foreground hover:bg-success/90"
           >
             <CheckCircle2 aria-hidden /> Bayar Sukses
