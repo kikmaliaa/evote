@@ -23,8 +23,8 @@ export function CandidateLiveStats({
   if (!me) return null;
 
   const stats = [
-    { label: "Total vote", value: formatNumber(me.vote_count) },
-    { label: "Peringkat", value: `#${idx + 1} dari ${ranked.length}` },
+    { label: "Total suara", value: formatNumber(me.vote_count) },
+    { label: "Peringkat", value: me.vote_count > 0 ? `#${idx + 1} dari ${ranked.length}` : "–" },
     { label: "Porsi suara", value: `${percentOf(me.vote_count, totalVotes(candidates))}%` },
   ];
 

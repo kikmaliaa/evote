@@ -23,7 +23,7 @@ const STEPS = [
   {
     icon: Ticket,
     title: "Suara masuk ke wallet",
-    text: "Setelah pembayaran terverifikasi, saldo vote otomatis bertambah.",
+    text: "Setelah pembayaran terverifikasi, saldo suara otomatis bertambah.",
   },
   {
     icon: Vote,

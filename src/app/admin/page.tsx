@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/empty-state";
 import { PageHeader } from "@/components/page-header";
 import { getCurrentEvent } from "@/features/events/queries";
+import { expireStaleOrders } from "@/features/orders/queries";
 import { getVotingState } from "@/features/events/utils";
 import { VotingStatusBadge } from "@/features/events/components/voting-status-badge";
 import { adminListCandidates, adminListOrders, getEventStats } from "@/features/admin/queries";
@@ -15,6 +16,7 @@ import { ORDER_STATUS } from "@/features/orders/utils";
 import { formatDateTime, formatNumber, formatRupiah } from "@/lib/format";
 
 export default async function AdminOverviewPage() {
+  await expireStaleOrders();
   const event = await getCurrentEvent();
   if (!event)
     return (
@@ -53,7 +55,7 @@ export default async function AdminOverviewPage() {
       tone: "text-warning-foreground bg-warning/20 dark:text-warning",
     },
     {
-      label: "Vote masuk",
+      label: "Suara masuk",
       value: formatNumber(Number(stats.votes_cast)),
       icon: Vote,
       tone: "text-primary bg-primary/10",

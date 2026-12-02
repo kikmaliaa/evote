@@ -52,7 +52,7 @@ export default async function AdminCandidatesPage() {
               <div className="flex items-center gap-2">
                 {!c.is_active && <Badge variant="secondary">Nonaktif</Badge>}
                 <span className="w-20 text-right text-sm font-bold tabular-nums">
-                  {formatNumber(c.vote_count)} vote
+                  {formatNumber(c.vote_count)} suara
                 </span>
                 <Button asChild variant="ghost" size="icon" aria-label={`Edit ${c.name}`}>
                   <Link href={`/admin/kandidat/${c.id}`}>

@@ -11,6 +11,7 @@ import { VotingStatusBadge } from "@/features/events/components/voting-status-ba
 import { getWalletBalance, listLedger, listMyVotes, listOrders } from "@/features/wallet/queries";
 import { WalletTabs } from "@/features/wallet/components/wallet-tabs";
 import { formatNumber } from "@/lib/format";
+import { expireStaleOrders } from "@/features/orders/queries";
 
 export const metadata: Metadata = { title: "Vote Wallet", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -27,6 +28,7 @@ export default async function WalletPage() {
     );
   }
 
+  await expireStaleOrders();
   const [balance, ledger, orders, votes] = await Promise.all([
     getWalletBalance(event.id, user.id),
     listLedger(event.id, user.id),
@@ -38,28 +40,25 @@ export default async function WalletPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-[oklch(0.4_0.2_300)] p-6 text-white shadow-lg">
-        <Ticket className="absolute -right-4 -bottom-6 size-36 rotate-12 opacity-10" aria-hidden />
+      <section className="relative overflow-hidden rounded-2xl border-2 border-emas bg-kawung p-6 text-krem shadow-lg">
+        <Ticket className="absolute -right-4 -bottom-6 size-36 rotate-12 text-emas opacity-15" aria-hidden />
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-sm opacity-80">Saldo vote · {event.name}</p>
-            <p className="mt-1 text-5xl font-extrabold tabular-nums">{formatNumber(balance)}</p>
-            <p className="mt-1 text-sm opacity-80">Sudah kamu gunakan: {formatNumber(totalVoted)} vote</p>
+            <p className="text-sm opacity-80">Saldo suara · {event.name}</p>
+            <p className="mt-1 font-serif text-5xl font-bold text-emas tabular-nums">
+              {formatNumber(balance)}
+            </p>
+            <p className="mt-1 text-sm opacity-80">Sudah kamu gunakan: {formatNumber(totalVoted)} suara</p>
           </div>
-          <VotingStatusBadge state={state} className="bg-white/15 text-white" />
+          <VotingStatusBadge state={state} className="bg-white/15 text-krem" />
         </div>
         <div className="mt-6 grid grid-cols-2 gap-2">
           <Button asChild variant="accent" size="lg">
             <Link href="/toko">
-              <ShoppingBag aria-hidden /> Beli Vote
+              <ShoppingBag aria-hidden /> Beli Suara
             </Link>
           </Button>
-          <Button
-            asChild
-            size="lg"
-            className="bg-white text-primary hover:bg-white/90"
-            disabled={balance === 0}
-          >
+          <Button asChild size="lg" className="bg-krem text-marun hover:bg-krem/90" disabled={balance === 0}>
             <Link href="/kandidat">
               <Vote aria-hidden /> Vote Sekarang
             </Link>

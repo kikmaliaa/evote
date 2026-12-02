@@ -44,6 +44,8 @@ export function LiveLeaderboard({
       <ol className="space-y-2.5">
         {rows.map((c, i) => {
           const pct = percentOf(c.vote_count, total);
+          // Mahkota/medali hanya untuk kandidat yang sudah punya suara
+          const podium = c.vote_count > 0 && i < 3;
           return (
             <li key={c.id}>
               <Link
@@ -56,13 +58,13 @@ export function LiveLeaderboard({
                 <span
                   className={cn(
                     "grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold",
-                    RANK_STYLE[i] ?? "bg-secondary text-secondary-foreground",
+                    (podium && RANK_STYLE[i]) || "bg-secondary text-secondary-foreground",
                   )}
                   aria-label={`Peringkat ${i + 1}`}
                 >
-                  {i === 0 ? (
+                  {podium && i === 0 ? (
                     <Crown className="size-4" aria-hidden />
-                  ) : i < 3 ? (
+                  ) : podium ? (
                     <Medal className="size-4" aria-hidden />
                   ) : (
                     i + 1
@@ -88,7 +90,7 @@ export function LiveLeaderboard({
                   <Progress
                     value={pct}
                     aria-label={`${c.name}: ${pct}% suara`}
-                    indicatorClassName={i === 0 ? "bg-accent" : undefined}
+                    indicatorClassName={podium && i === 0 ? "bg-accent" : undefined}
                   />
                 </div>
               </Link>

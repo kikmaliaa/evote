@@ -47,8 +47,8 @@ function Section({
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{p.name}</p>
                 <p className="text-xs text-muted-foreground">
-                  {formatRupiah(p.price)} · +{formatNumber(p.bonus_votes)} vote
-                  {p.bonus_votes > 0 && ` · ${formatRupiah(Math.round(pricePerVote(p)))}/vote`}
+                  {formatRupiah(p.price)} · +{formatNumber(p.bonus_votes)} suara
+                  {p.bonus_votes > 0 && ` · ${formatRupiah(Math.round(pricePerVote(p)))}/suara`}
                   {p.stock !== null && ` · stok ${formatNumber(p.stock)}`}
                 </p>
               </div>

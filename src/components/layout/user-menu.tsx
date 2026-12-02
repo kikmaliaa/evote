@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { signOut } from "@/features/auth/actions";
 import { initials } from "@/features/candidates/utils";
+import { ThemeMenuItem } from "./theme-toggle";
 import type { CurrentUser } from "@/features/auth/queries";
 
 export function UserMenu({ user }: { user: CurrentUser }) {
@@ -45,6 +46,7 @@ export function UserMenu({ user }: { user: CurrentUser }) {
             </Link>
           </DropdownMenuItem>
         )}
+        <ThemeMenuItem className="sm:hidden" />
         <DropdownMenuSeparator />
         <form action={signOut}>
           <DropdownMenuItem asChild>

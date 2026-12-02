@@ -55,7 +55,7 @@ export function ProductForm({
         />
         <FormField
           name="bonus_votes"
-          label="Vote yang didapat"
+          label="Suara yang didapat"
           type="number"
           min={0}
           inputMode="numeric"

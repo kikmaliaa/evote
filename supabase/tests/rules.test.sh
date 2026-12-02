@@ -48,6 +48,19 @@ check "race: 20 paralel, tepat 10 sukses (dapat $OKS)" "$OKS" "^10$"
 check "saldo akhir 0, skor 55, sum(votes)=skor" "$(su postgres -c "psql -d evtest -tA -c \"select (select balance from vote_wallets where user_id='$U')||'/'||(select vote_count from candidates where id='$CAND')||'/'||(select sum(amount) from votes)\"")" "^0/55/55$"
 check "ledger konsisten (sum delta = saldo)" "$(su postgres -c "psql -d evtest -tA -c \"select sum(delta) from wallet_ledger where user_id='$U'\"")" "^0$"
 
+# Siklus pesanan: batal & kedaluwarsa
+O2=$(as authenticated $U "select id from create_order('$EV','[{\"product_id\":\"$P10\",\"qty\":1}]'::jsonb);" | tr -d ' ')
+check "admin tidak bisa batalkan order milik user lain" "$(as authenticated $A "select cancel_my_order('$O2');")" "tidak bisa dibatalkan"
+check "user batalkan order pending sendiri -> cancelled" "$(as authenticated $U "select status from cancel_my_order('$O2');")" "cancelled"
+check "order lunas tidak bisa dibatalkan" "$(as authenticated $U "select cancel_my_order('$OID');")" "tidak bisa dibatalkan"
+check "order dibatalkan tidak bisa dibayar" "$(as service_role '' "select mark_order_paid('$O2');")" "tidak bisa dibayar"
+O3=$(as authenticated $U "select id from create_order('$EV','[{\"product_id\":\"$P10\",\"qty\":1}]'::jsonb);" | tr -d ' ')
+su postgres -c "psql -d evtest -qc \"update orders set created_at = now() - interval '61 minutes' where id = '$O3'\""
+check "order lewat 60 menit tidak bisa dibayar" "$(as service_role '' "select mark_order_paid('$O3');")" "Batas waktu"
+check "anon tidak bisa panggil expire_stale_orders" "$(as anon '' "select expire_stale_orders();")" "permission denied"
+check "expire_stale_orders -> order basi jadi expired" "$(as authenticated $U "select expire_stale_orders(); select status from orders where id='$O3';")" "expired"
+check "saldo tidak berubah oleh order batal/kedaluwarsa" "$(as authenticated $U "select balance from vote_wallets;")" "^0 *$"
+
 # Deadline
 su postgres -c "psql -d evtest -qc \"update events set end_at = now() - interval '1 minute', start_at = now() - interval '2 day'\""
 check "vote setelah deadline ditolak"     "$(as authenticated $U "select * from cast_vote('$CAND',1);")" "ditutup"

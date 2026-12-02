@@ -122,7 +122,7 @@ export function WalletTabs({
                     </div>
                     <div className="text-right">
                       <p className="font-bold tabular-nums">{formatRupiah(o.total)}</p>
-                      <p className="text-xs text-primary">+{formatNumber(o.total_votes)} vote</p>
+                      <p className="text-xs text-primary">+{formatNumber(o.total_votes)} suara</p>
                     </div>
                     <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
                   </Link>
@@ -137,7 +137,7 @@ export function WalletTabs({
         {votes.length === 0 ? (
           <EmptyState
             icon={Vote}
-            title="Belum ada vote"
+            title="Belum ada suara diberikan"
             description="Dukung delegasi budaya favoritmu sekarang."
           />
         ) : (
@@ -154,7 +154,7 @@ export function WalletTabs({
                   )}
                   <p className="text-xs text-muted-foreground">{formatDateTime(v.created_at)}</p>
                 </div>
-                <p className="font-bold text-primary tabular-nums">{formatNumber(v.amount)} vote</p>
+                <p className="font-bold text-primary tabular-nums">{formatNumber(v.amount)} suara</p>
               </li>
             ))}
           </ul>

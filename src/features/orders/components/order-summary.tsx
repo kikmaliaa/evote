@@ -21,7 +21,7 @@ export function OrderSummary({ order, items }: { order: Order; items: OrderItem[
           <li key={i.id} className="flex justify-between gap-3">
             <span>
               {i.product_name} <span className="text-muted-foreground">× {i.qty}</span>
-              <span className="block text-xs text-primary">+{formatNumber(i.votes_granted)} vote</span>
+              <span className="block text-xs text-primary">+{formatNumber(i.votes_granted)} suara</span>
             </span>
             <span className="tabular-nums">{formatRupiah(i.unit_price * i.qty)}</span>
           </li>
@@ -30,8 +30,8 @@ export function OrderSummary({ order, items }: { order: Order; items: OrderItem[
       <Separator />
       <dl className="space-y-1 text-sm">
         <div className="flex justify-between">
-          <dt className="text-muted-foreground">Total vote</dt>
-          <dd className="font-semibold text-primary">+{formatNumber(order.total_votes)} vote</dd>
+          <dt className="text-muted-foreground">Total suara</dt>
+          <dd className="font-semibold text-primary">+{formatNumber(order.total_votes)} suara</dd>
         </div>
         <div className="flex justify-between text-base">
           <dt className="font-semibold">Total</dt>

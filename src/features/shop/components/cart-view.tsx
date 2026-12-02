@@ -95,7 +95,7 @@ export function CartView({
               </div>
               <p className="text-sm text-muted-foreground">
                 {formatRupiah(p.price)} ·{" "}
-                <span className="font-medium text-primary">+{formatNumber(p.bonus_votes)} vote</span> / item
+                <span className="font-medium text-primary">+{formatNumber(p.bonus_votes)} suara</span> / item
               </p>
             </div>
             <div className="flex items-center justify-between gap-4 sm:justify-end">
@@ -155,9 +155,9 @@ export function CartView({
           </div>
           <div className="flex justify-between">
             <dt className="flex items-center gap-1 text-muted-foreground">
-              <Gift className="size-4" aria-hidden /> Vote yang didapat
+              <Gift className="size-4" aria-hidden /> Suara yang didapat
             </dt>
-            <dd className="font-semibold text-primary tabular-nums">+{formatNumber(votes)} vote</dd>
+            <dd className="font-semibold text-primary tabular-nums">+{formatNumber(votes)} suara</dd>
           </div>
           <Separator />
           <div className="flex justify-between text-base">
@@ -171,7 +171,7 @@ export function CartView({
         </Button>
         <p className="flex items-start gap-2 text-xs text-muted-foreground">
           <ShieldCheck className="size-4 shrink-0 text-success" aria-hidden />
-          Harga dihitung ulang di server. Vote masuk ke wallet setelah pembayaran terverifikasi.
+          Harga dihitung ulang di server. Suara masuk ke wallet setelah pembayaran terverifikasi.
         </p>
       </aside>
     </div>

@@ -34,7 +34,7 @@ export function CandidateCard({
         <span className="absolute top-3.5 left-3.5 z-10 rounded-full bg-marun-tua/90 px-2.5 py-0.5 text-xs font-bold text-emas shadow">
           No. {candidate.number}
         </span>
-        {rank !== undefined && rank <= 3 && (
+        {rank !== undefined && rank <= 3 && candidate.vote_count > 0 && (
           <span className="absolute top-3.5 right-3.5 z-10 rounded-full bg-emas px-2.5 py-0.5 text-xs font-bold text-marun-tua shadow">
             #{rank}
           </span>

@@ -42,7 +42,7 @@ export function VoteDialog({
   const max = currentBalance;
   const valid = Number.isInteger(amount) && amount >= 1 && amount <= max;
   const error =
-    amount > max ? `Melebihi saldo (maks. ${formatNumber(max)})` : amount < 1 ? "Minimal 1 vote" : null;
+    amount > max ? `Melebihi saldo (maks. ${formatNumber(max)})` : amount < 1 ? "Minimal 1 suara" : null;
   const presets = Array.from(new Set([1, 5, 10, 25].filter((n) => n < max).concat(max)));
 
   function reset(o: boolean) {
@@ -65,7 +65,7 @@ export function VoteDialog({
       }
       setCurrentBalance(res.newBalance);
       setStep("done");
-      toast.success(`${formatNumber(amount)} vote untuk ${candidate.name} berhasil!`);
+      toast.success(`${formatNumber(amount)} suara untuk ${candidate.name} berhasil!`);
       router.refresh();
     });
   }
@@ -83,7 +83,7 @@ export function VoteDialog({
             <DialogHeader>
               <DialogTitle>Vote untuk {candidate.name}</DialogTitle>
               <DialogDescription>
-                Saldo kamu: <b className="text-foreground">{formatNumber(max)} vote</b>
+                Saldo kamu: <b className="text-foreground">{formatNumber(max)} suara</b>
               </DialogDescription>
             </DialogHeader>
             <form
@@ -94,7 +94,7 @@ export function VoteDialog({
               }}
             >
               <div className="space-y-2">
-                <Label htmlFor="vote-amount">Jumlah vote</Label>
+                <Label htmlFor="vote-amount">Jumlah suara</Label>
                 <div className="flex items-center gap-2">
                   <Button
                     type="button"
@@ -166,7 +166,7 @@ export function VoteDialog({
           <>
             <DialogHeader>
               <DialogTitle>Konfirmasi vote</DialogTitle>
-              <DialogDescription>Vote yang sudah diberikan tidak dapat dibatalkan.</DialogDescription>
+              <DialogDescription>Suara yang sudah diberikan tidak dapat dibatalkan.</DialogDescription>
             </DialogHeader>
             <dl className="space-y-2 rounded-lg bg-secondary/60 p-4 text-sm">
               <div className="flex justify-between">
@@ -176,7 +176,7 @@ export function VoteDialog({
                 </dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-muted-foreground">Jumlah vote</dt>
+                <dt className="text-muted-foreground">Jumlah suara</dt>
                 <dd className="text-lg font-extrabold text-primary">{formatNumber(amount)}</dd>
               </div>
               <div className="flex justify-between">
@@ -190,7 +190,7 @@ export function VoteDialog({
               </Button>
               <Button size="lg" onClick={submit} disabled={pending} className="sm:min-w-40">
                 {pending ? <Loader2 className="animate-spin" aria-hidden /> : <Vote aria-hidden />}
-                Kirim {formatNumber(amount)} vote
+                Kirim {formatNumber(amount)} suara
               </Button>
             </DialogFooter>
           </>
@@ -204,8 +204,8 @@ export function VoteDialog({
             <div className="space-y-1">
               <DialogTitle className="text-xl">Terima kasih atas dukunganmu!</DialogTitle>
               <DialogDescription>
-                {formatNumber(amount)} vote terkirim untuk {candidate.name}. Sisa saldo:{" "}
-                <b className="text-foreground">{formatNumber(currentBalance)} vote</b>.
+                {formatNumber(amount)} suara terkirim untuk {candidate.name}. Sisa saldo:{" "}
+                <b className="text-foreground">{formatNumber(currentBalance)} suara</b>.
               </DialogDescription>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">

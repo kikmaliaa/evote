@@ -438,6 +438,29 @@ export type Database = {
           votes_cast: number;
         }[];
       };
+      cancel_my_order: {
+        Args: { p_order_id: string };
+        Returns: {
+          code: string;
+          created_at: string;
+          event_id: string;
+          id: string;
+          paid_at: string | null;
+          payment_provider: string;
+          payment_ref: string | null;
+          status: Database["public"]["Enums"]["order_status"];
+          total: number;
+          total_votes: number;
+          updated_at: string;
+          user_id: string;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "orders";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       cast_vote: {
         Args: { p_amount: number; p_candidate_id: string };
         Returns: {
@@ -469,6 +492,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      expire_stale_orders: { Args: Record<PropertyKey, never>; Returns: number };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_event_voting_open: { Args: { p_event_id: string }; Returns: boolean };
       mark_order_failed: {
@@ -480,7 +504,7 @@ export type Database = {
     Enums: {
       event_status: "draft" | "open" | "closed";
       ledger_reason: "purchase" | "vote" | "adjustment";
-      order_status: "pending" | "paid" | "failed" | "expired";
+      order_status: "pending" | "paid" | "failed" | "expired" | "cancelled";
       product_type: "product" | "ballot";
       user_role: "user" | "admin";
     };
@@ -595,7 +619,7 @@ export const Constants = {
     Enums: {
       event_status: ["draft", "open", "closed"],
       ledger_reason: ["purchase", "vote", "adjustment"],
-      order_status: ["pending", "paid", "failed", "expired"],
+      order_status: ["pending", "paid", "failed", "expired", "cancelled"],
       product_type: ["product", "ballot"],
       user_role: ["user", "admin"],
     },

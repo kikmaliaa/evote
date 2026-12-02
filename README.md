@@ -19,7 +19,8 @@ Setelah pembayaran terverifikasi server, vote masuk ke wallet user. User lalu bi
 | Role  | Email              | Password    | Catatan                                     |
 | ----- | ------------------ | ----------- | ------------------------------------------- |
 | Admin | `admin@evote.demo` | `Admin123!` | Menu avatar → **Dashboard Admin**           |
-| User  | `user@evote.demo`  | `Demo123!`  | Punya saldo awal 25 vote (dari order PAID)  |
+| User  | `user@evote.demo`  | `Demo123!`  | Punya saldo awal 25 suara (dari order PAID) |
+| Voter demo | `voter01`…`voter10@evote.demo` | `Demo123!` | Dibuat oleh `demo-activity.sql` |
 
 Bisa juga **daftar akun baru** lewat halaman Daftar.
 
@@ -100,6 +101,7 @@ erDiagram
 | Aturan | Implementasi |
 | ------ | ------------ |
 | Vote credit **hanya** bertambah dari transaksi PAID yang diverifikasi server | RPC `mark_order_paid()` hanya bisa dieksekusi `service_role`. Dipanggil dari webhook setelah signature (HMAC/SHA512) valid |
+| Pesanan tidak menggantung | Batas bayar **60 menit** → otomatis *kedaluwarsa* (`expire_stale_orders`, lazy tanpa cron); pembeli bisa **membatalkan** pesanan pending miliknya (`cancel_my_order`); pesanan basi ditolak `mark_order_paid` |
 | Webhook **idempotent** | Row lock `FOR UPDATE` pada order dan unique index `wallet_ledger(order_id) WHERE reason='purchase'` |
 | Kurangi saldo + tambah skor **atomic**, cegah race condition | RPC `cast_vote()`: lock wallet → validasi → update wallet + candidate + insert vote + ledger dalam 1 transaksi |
 | Validasi vote > 0, ≤ saldo, event aktif | Di UI (UX) **dan** di `cast_vote()` (mengikat). Juga `CHECK (balance >= 0)` |
@@ -141,7 +143,9 @@ supabase/
 1. **Siapkan database.** Di *Supabase → SQL Editor*, jalankan berurutan:
    1. `supabase/migrations/20261201000000_init.sql`
    2. `supabase/migrations/20261201000001_grants.sql`
-   3. `supabase/seed.sql`
+   3. `supabase/migrations/20261202000000_order_lifecycle.sql`
+   4. `supabase/seed.sql`
+   5. *(opsional)* `supabase/demo-activity.sql`: 10 voter demo yang membeli & memberi suara lewat alur resmi
 
    > Database lama (sebelum tema SuaraNusa)? Cukup jalankan `supabase/update-tema-suaranusa.sql`.
 2. **Atur auth.** Matikan *Authentication → Providers → Email → Confirm email* supaya user baru bisa langsung login.
@@ -202,8 +206,8 @@ supabase/
 ```bash
 npm run typecheck   # TypeScript strict
 npm run lint        # ESLint
-npm test            # 23 tes: verifikasi signature gateway + validasi form admin
-npm run db:test     # 25 tes aturan bisnis di Postgres lokal (butuh Postgres 15+)
+npm test            # 26 tes: verifikasi signature gateway + validasi form admin
+npm run db:test     # 33 tes aturan bisnis di Postgres lokal (butuh Postgres 15+)
 ```
 
 `db:test` mencakup: RLS (tidak bisa mengubah saldo/role/harga), harga dihitung di DB, webhook idempotent, validasi vote, **race condition** (20 vote paralel dengan saldo untuk 10 → tepat 10 sukses, saldo tidak pernah minus), dan kunci setelah deadline.

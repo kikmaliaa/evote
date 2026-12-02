@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle2, Clock, Vote, Wallet, XCircle } from "lucide-react";
+import { Ban, CheckCircle2, Clock, Vote, Wallet, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getCurrentEvent } from "@/features/events/queries";
 import { getOrderWithItems } from "@/features/orders/queries";
 import { OrderSummary } from "@/features/orders/components/order-summary";
 import { ETicket } from "@/features/orders/components/e-ticket";
 import { PendingPoller } from "@/features/orders/components/pending-poller";
-import { formatNumber } from "@/lib/format";
+import { formatDateTime, formatNumber } from "@/lib/format";
+import { ConfirmSubmitButton } from "@/components/submit-button";
+import { cancelOrder } from "@/features/orders/actions";
+import { PAYMENT_WINDOW_MINUTES, paymentDeadline } from "@/features/orders/utils";
 
 export const metadata: Metadata = { title: "Status Pembayaran", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -23,13 +26,13 @@ export default async function PaymentStatusPage({ params }: { params: Promise<{ 
       icon: CheckCircle2,
       color: "text-success bg-success/10",
       title: "Pembayaran berhasil!",
-      text: `${formatNumber(order.total_votes)} vote sudah masuk ke wallet kamu.`,
+      text: `${formatNumber(order.total_votes)} suara sudah masuk ke wallet kamu.`,
     },
     pending: {
       icon: Clock,
       color: "text-warning-foreground bg-warning/20 dark:text-warning",
       title: "Menunggu pembayaran",
-      text: "Halaman ini akan ter-update otomatis setelah pembayaran terkonfirmasi.",
+      text: `Selesaikan pembayaran sebelum ${formatDateTime(paymentDeadline(order.created_at))}. Halaman ini ter-update otomatis.`,
     },
     failed: {
       icon: XCircle,
@@ -41,7 +44,13 @@ export default async function PaymentStatusPage({ params }: { params: Promise<{ 
       icon: XCircle,
       color: "text-muted-foreground bg-muted",
       title: "Pesanan kedaluwarsa",
-      text: "Silakan buat pesanan baru.",
+      text: `Batas waktu bayar ${PAYMENT_WINDOW_MINUTES} menit sudah lewat. Tidak ada saldo yang terpotong.`,
+    },
+    cancelled: {
+      icon: Ban,
+      color: "text-muted-foreground bg-muted",
+      title: "Pesanan dibatalkan",
+      text: "Pesanan ini sudah kamu batalkan. Tidak ada saldo yang terpotong.",
     },
   }[order.status];
   const Icon = view.icon;
@@ -77,7 +86,19 @@ export default async function PaymentStatusPage({ params }: { params: Promise<{ 
             <Link href={`/pembayaran/mock/${order.id}`}>Lanjutkan pembayaran</Link>
           </Button>
         )}
-        {(order.status === "failed" || order.status === "expired") && (
+        {order.status === "pending" && (
+          <form action={cancelOrder.bind(null, order.id)} className="flex-1 sm:flex-none">
+            <ConfirmSubmitButton
+              size="lg"
+              variant="outline"
+              className="w-full"
+              confirm="Batalkan pesanan ini? Pesanan yang dibatalkan tidak bisa dibayar lagi."
+            >
+              <Ban aria-hidden /> Batalkan pesanan
+            </ConfirmSubmitButton>
+          </form>
+        )}
+        {(order.status === "failed" || order.status === "expired" || order.status === "cancelled") && (
           <Button asChild size="lg" className="flex-1">
             <Link href="/toko">Kembali ke toko</Link>
           </Button>

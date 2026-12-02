@@ -25,17 +25,18 @@ export async function SiteHeader() {
         <DesktopNav />
 
         <div className="ml-auto flex items-center gap-2">
-          <ThemeToggle />
+          {/* Saat login, di HP pindah ke menu avatar supaya header tidak bertabrakan */}
+          <ThemeToggle className={user ? "hidden sm:inline-flex" : undefined} />
           <CartButton />
           {user ? (
             <>
               <Link
                 href="/wallet"
                 className="flex items-center gap-1.5 rounded-full border border-emas/50 bg-white/10 px-3 py-1.5 text-sm font-semibold text-krem transition-colors hover:bg-white/20"
-                aria-label={`Saldo vote: ${balance}`}
+                aria-label={`Saldo suara: ${balance}`}
               >
                 <Ticket className="size-4 text-emas" aria-hidden />
-                {formatNumber(balance)} <span className="hidden font-normal sm:inline">vote</span>
+                {formatNumber(balance)} <span className="hidden font-normal sm:inline">suara</span>
               </Link>
               <UserMenu user={user} />
             </>

@@ -44,7 +44,7 @@ export function VoteCta({
     return (
       <Button asChild size="lg" variant="accent" className="flex-1">
         <Link href="/toko">
-          <ShoppingBag aria-hidden /> Beli Vote untuk Mendukung
+          <ShoppingBag aria-hidden /> Beli Suara untuk Mendukung
         </Link>
       </Button>
     );

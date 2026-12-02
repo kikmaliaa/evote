@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { EmptyState } from "@/components/empty-state";
 import { PageHeader } from "@/components/page-header";
 import { getCurrentEvent } from "@/features/events/queries";
+import { expireStaleOrders } from "@/features/orders/queries";
 import { adminListOrders } from "@/features/admin/queries";
 import { ORDER_STATUS } from "@/features/orders/utils";
 import { formatDateTime, formatNumber, formatRupiah } from "@/lib/format";
@@ -20,6 +21,8 @@ const FILTERS: { value: Enums<"order_status"> | "all"; label: string }[] = [
   { value: "paid", label: "Lunas" },
   { value: "pending", label: "Pending" },
   { value: "failed", label: "Gagal" },
+  { value: "expired", label: "Kedaluwarsa" },
+  { value: "cancelled", label: "Dibatalkan" },
 ];
 
 export default async function AdminTransactionsPage({
@@ -31,6 +34,7 @@ export default async function AdminTransactionsPage({
   const status = FILTERS.some((f) => f.value === rawStatus && f.value !== "all")
     ? (rawStatus as Enums<"order_status">)
     : undefined;
+  await expireStaleOrders();
   const event = await getCurrentEvent();
   const orders = event ? await adminListOrders(event.id, { status, q }) : [];
   const shownRevenue = orders.filter((o) => o.status === "paid").reduce((s, o) => s + o.total, 0);

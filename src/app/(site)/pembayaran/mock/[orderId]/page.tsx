@@ -6,7 +6,8 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { getOrderWithItems } from "@/features/orders/queries";
 import { OrderSummary } from "@/features/orders/components/order-summary";
 import { simulateMockPayment } from "@/features/payments/actions";
-import { formatRupiah } from "@/lib/format";
+import { formatDateTime, formatRupiah } from "@/lib/format";
+import { paymentDeadline } from "@/features/orders/utils";
 
 export const metadata: Metadata = { title: "Pembayaran (Simulasi)", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -36,6 +37,9 @@ export default async function MockGatewayPage({ params }: { params: Promise<{ or
       <div className="space-y-1 text-center">
         <p className="text-sm text-muted-foreground">Total pembayaran</p>
         <p className="text-4xl font-extrabold tabular-nums">{formatRupiah(order.total)}</p>
+        <p className="text-sm text-muted-foreground">
+          Bayar sebelum <b className="text-foreground">{formatDateTime(paymentDeadline(order.created_at))}</b>
+        </p>
       </div>
 
       <div className="grid gap-2 sm:grid-cols-2">
