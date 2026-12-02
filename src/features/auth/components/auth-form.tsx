@@ -52,10 +52,12 @@ export function AuthForm({
   mode,
   next,
   oauthError,
+  loggedOut,
 }: {
   mode: "login" | "register";
   next: string;
   oauthError?: boolean;
+  loggedOut?: boolean;
 }) {
   const [state, action] = useActionState<AuthFormState, FormData>(mode === "login" ? signIn : signUp, {});
   const isLogin = mode === "login";
@@ -68,6 +70,14 @@ export function AuthForm({
           <AlertCircle />
           <AlertDescription className="text-destructive">
             {state.error ?? "Login gagal. Silakan coba lagi."}
+          </AlertDescription>
+        </Alert>
+      )}
+      {loggedOut && !state.error && (
+        <Alert variant="success">
+          <CheckCircle2 />
+          <AlertDescription className="text-foreground">
+            Kamu sudah keluar. Sampai jumpa lagi!
           </AlertDescription>
         </Alert>
       )}

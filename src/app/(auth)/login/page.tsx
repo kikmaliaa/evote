@@ -9,9 +9,9 @@ export const metadata: Metadata = { title: "Masuk" };
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string; error?: string }>;
+  searchParams: Promise<{ next?: string; error?: string; keluar?: string }>;
 }) {
-  const { next: rawNext, error } = await searchParams;
+  const { next: rawNext, error, keluar } = await searchParams;
   const next = safeNextPath(rawNext);
   if (await getCurrentUser()) redirect(next);
 
@@ -23,7 +23,7 @@ export default async function Page({
           Masuk untuk membeli suara dan mendukung delegasi budaya favoritmu.
         </p>
       </div>
-      <AuthForm mode="login" next={next} oauthError={!!error} />
+      <AuthForm mode="login" next={next} oauthError={!!error} loggedOut={!!keluar} />
     </div>
   );
 }

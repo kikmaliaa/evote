@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { LayoutDashboard, LogOut, Wallet } from "lucide-react";
+import { useTransition } from "react";
+import { LayoutDashboard, Loader2, LogOut, Wallet } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -17,6 +18,7 @@ import { ThemeMenuItem } from "./theme-toggle";
 import type { CurrentUser } from "@/features/auth/queries";
 
 export function UserMenu({ user }: { user: CurrentUser }) {
+  const [pending, startTransition] = useTransition();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -48,13 +50,18 @@ export function UserMenu({ user }: { user: CurrentUser }) {
         )}
         <ThemeMenuItem className="sm:hidden" />
         <DropdownMenuSeparator />
-        <form action={signOut}>
-          <DropdownMenuItem asChild>
-            <button type="submit" className="w-full">
-              <LogOut /> Keluar
-            </button>
-          </DropdownMenuItem>
-        </form>
+        {/* Bukan <form> di dalam item: Radix menutup menu (dan melepas form) sebelum submit terkirim. */}
+        <DropdownMenuItem
+          disabled={pending}
+          onSelect={(e) => {
+            e.preventDefault(); // biarkan menu terbuka sampai proses keluar selesai
+            startTransition(async () => {
+              await signOut();
+            });
+          }}
+        >
+          {pending ? <Loader2 className="animate-spin" /> : <LogOut />} {pending ? "Keluar…" : "Keluar"}
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
